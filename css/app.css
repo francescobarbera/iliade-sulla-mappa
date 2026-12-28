@@ -1462,7 +1462,13 @@ footer.tiny {
     height: 44px;
   }
 
+  .ticks {
+    overflow-x: auto;
+  }
+
   .tick {
+    flex: 0 0 36px;
+    min-width: 36px;
     min-height: 48px;
     justify-content: center;
   }
@@ -1496,7 +1502,7 @@ footer.tiny {
   }
 }
 
-@media (min-width: 900px) and (orientation: landscape) {
+@media (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
   body {
     height: 100vh;
     overflow: hidden;

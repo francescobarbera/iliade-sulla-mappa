@@ -10,11 +10,11 @@ Seconda verifica: i nomi, i giorni, gli intervalli di libri e i luoghi sono stat
 
 | Fatto                                                                                    | Dove compare nel sito                                         |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| L'Iliade è un poema epico in esametri, diviso in 24 libri o canti                        | Non mostrato in mappa; contesto del README                    |
-| Attribuita a Omero, scritta attorno all'VIII secolo a.C.                                 | README                                                        |
+| L'Iliade è un poema epico in esametri, diviso in 24 libri o canti                        | Non mostrato nel sito; annotato qui                           |
+| Attribuita a Omero, scritta attorno all'VIII secolo a.C.                                 | Non mostrato nel sito; annotato qui                           |
 | Il titolo deriva da Ilio, altro nome di Troia                                            | Scheda luogo Troia / Ilio                                     |
-| Troia è nella Troade, in Asia Minore                                                     | Scheda luogo Troia / Ilio                                     |
-| I fatti narrati stanno nel decimo e ultimo anno della guerra tra Achei (Greci) e Troiani | Testi di studio                                               |
+| Troia è nella Troade, in Asia Minore                                                     | Non mostrato nel sito; annotato qui                           |
+| I fatti narrati stanno nel decimo e ultimo anno della guerra tra Achei (Greci) e Troiani | Non mostrato nel sito; annotato qui                           |
 | La guerra, secondo la tradizione, nasce dal rapimento di Elena                           | Antefatto, tappa 4                                            |
 | Elena è moglie di Menelao, re di Sparta                                                  | Personaggi Elena e Menelao                                    |
 | Paride è figlio di Priamo, re di Troia                                                   | Personaggi Paride e Priamo                                    |

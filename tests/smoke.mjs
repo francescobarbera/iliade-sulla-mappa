@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
@@ -18,10 +18,16 @@ const mime = {
 function startServer() {
   const server = createServer((req, res) => {
     const url = new URL(req.url || "/", "http://127.0.0.1");
-    let relative = decodeURIComponent(url.pathname);
-    if (relative === "/") relative = "/index.html";
-    const file = normalize(join(root, relative));
-    if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) {
+    let pathname = decodeURIComponent(url.pathname);
+    if (pathname === "/") pathname = "/index.html";
+    const file = normalize(join(root, pathname));
+    const rel = relative(root, file);
+    if (
+      rel.startsWith("..") ||
+      rel.includes(`..${sep}`) ||
+      !existsSync(file) ||
+      !statSync(file).isFile()
+    ) {
       res.writeHead(404);
       res.end("Not found");
       return;

@@ -15,7 +15,11 @@ const state = {
 let data = null;
 let characters = new Map();
 let lastFocus = null;
+let lastFocusHint = null;
 let relSel = null;
+let routeTimer = 0;
+let troyTimer = 0;
+let troyFadeTimer = 0;
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -84,11 +88,12 @@ function renderMap(animate) {
     if (path.loop) route.setAttribute("stroke-width", "3.5");
     routes.append(route);
   }
+  if (routeTimer) window.clearTimeout(routeTimer);
   if (animate && stage.paths && stage.paths.length) {
-    window.setTimeout(() => {
-      routes
-        .querySelectorAll(".route")
-        .forEach((route) => route.classList.remove("draw"));
+    const drawn = [...routes.querySelectorAll(".route")];
+    routeTimer = window.setTimeout(() => {
+      drawn.forEach((route) => route.classList.remove("draw"));
+      routeTimer = 0;
     }, 1450);
   }
 
@@ -337,7 +342,20 @@ function announce() {
     `${stage.badge}. ${state.ripasso ? "Domanda di ripasso." : stage.title}`;
 }
 
-function go(level, stage, animate) {
+function cancelTroyTransition() {
+  if (troyTimer) window.clearTimeout(troyTimer);
+  if (troyFadeTimer) window.clearTimeout(troyFadeTimer);
+  troyTimer = 0;
+  troyFadeTimer = 0;
+  const layer1 = $("#layer1");
+  if (layer1) {
+    layer1.style.transition = "";
+    layer1.style.transform = "";
+  }
+}
+
+function go(level, stage, animate, keepTransition = false) {
+  if (!keepTransition) cancelTroyTransition();
   state.level = level;
   const max = (level === 1 ? data.stagesAegean : data.stagesTroy).length;
   state.stage = Math.max(1, Math.min(stage, max));
@@ -349,6 +367,7 @@ function go(level, stage, animate) {
 }
 
 function enterTroy() {
+  cancelTroyTransition();
   if (reduceMotion.matches) {
     go(2, 1, true);
     return;
@@ -359,8 +378,9 @@ function enterTroy() {
   const ty = wrap.height / 2 - (248 / 720) * wrap.height * scale;
   const layer1 = $("#layer1");
   layer1.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  window.setTimeout(() => {
-    go(2, 1, true);
+  troyTimer = window.setTimeout(() => {
+    troyTimer = 0;
+    go(2, 1, true, true);
     const layer2 = $("#layer2");
     layer2.style.transition = "none";
     layer2.style.opacity = "0";
@@ -368,7 +388,8 @@ function enterTroy() {
       layer2.style.transition = "opacity .6s ease";
       layer2.style.opacity = "1";
     });
-    window.setTimeout(() => {
+    troyFadeTimer = window.setTimeout(() => {
+      troyFadeTimer = 0;
       layer1.style.transition = "none";
       layer1.style.transform = "";
       requestAnimationFrame(() => {
@@ -418,9 +439,42 @@ function whereIs(id) {
   return "Non compare in questa tappa.";
 }
 
+function rememberFocus(node) {
+  lastFocus = node;
+  lastFocusHint = node
+    ? {
+        id: node.id || "",
+        char: node.dataset ? node.dataset.char || "" : "",
+        place: node.dataset ? node.dataset.place || "" : "",
+      }
+    : null;
+}
+
+function restoreFocus() {
+  if (lastFocus && document.contains(lastFocus)) {
+    lastFocus.focus();
+    return;
+  }
+  if (!lastFocusHint) return;
+  let next = null;
+  if (lastFocusHint.id) next = document.getElementById(lastFocusHint.id);
+  if (!next && lastFocusHint.char) {
+    next = document.querySelector(
+      `.token[data-char="${lastFocusHint.char}"], .pchip[data-char="${lastFocusHint.char}"]`,
+    );
+  }
+  if (!next && lastFocusHint.place) {
+    next = document.querySelector(`.place[data-place="${lastFocusHint.place}"]`);
+  }
+  if (next) next.focus();
+  else $("#btnPers")?.focus();
+}
+
 function showOverlay(selector, dialog) {
   const overlay = $(selector);
-  if (overlay.hidden) lastFocus = document.activeElement;
+  if (overlay.hidden && (!lastFocus || !document.contains(lastFocus))) {
+    rememberFocus(document.activeElement);
+  }
   overlay.hidden = false;
   const close = dialog.querySelector(".close");
   if (close) close.focus();
@@ -434,7 +488,7 @@ function closeOverlay(selector) {
     state.selected = null;
     renderMap(false);
   }
-  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  restoreFocus();
 }
 
 function anyOverlay() {
@@ -585,8 +639,7 @@ function placeLabel(a, b, text, occupied) {
     occupied.push(box);
     return { x, y, w: width };
   }
-  occupied.push({ x: mx, y: my - 36, w: width, h: height });
-  return { x: mx, y: my - 36, w: width };
+  return null;
 }
 
 function island(title, ids) {
@@ -818,6 +871,7 @@ function layoutRelationLabels() {
     if (!a || !b) continue;
     const label = rel.a === relSel ? rel.fromA : rel.fromB;
     const placed = placeLabel(a, b, label, occupied);
+    if (!placed) continue;
     const group = svgEl("g", { className: "rel-label" });
     group.append(
       svgEl("rect", {
@@ -846,7 +900,7 @@ function layoutRelationLabels() {
 }
 
 function openRel(sel) {
-  relSel = sel || null;
+  relSel = sel && characters.has(sel) ? sel : null;
   renderRel();
   showOverlay("#ovRel", $("#dlgRel"));
   layoutRelationLabels();
@@ -908,7 +962,12 @@ function onClick(event) {
   }
   if (button.dataset.char) {
     const overlay = button.closest(".overlay");
-    if (overlay && overlay.id !== "ovChar") overlay.hidden = true;
+    if (overlay && overlay.id !== "ovChar") {
+      rememberFocus(lastFocus);
+      overlay.hidden = true;
+    } else {
+      rememberFocus(button);
+    }
     openChar(button.dataset.char);
     return;
   }
@@ -1054,10 +1113,10 @@ async function init() {
   $("#btnRip").setAttribute("aria-checked", state.ripasso ? "true" : "false");
   if (params.get("expand") === "1") state.expanded = true;
   go(level, stage, false);
-  if (params.get("rel") === "1") openRel(params.get("sel"));
-  if (params.get("pers") === "1") openPers();
   const card = params.get("card");
   if (card && characters.has(card)) openChar(card);
+  else if (params.get("pers") === "1") openPers();
+  else if (params.get("rel") === "1") openRel(params.get("sel"));
   if (params.get("risposta") === "1" && state.ripasso) {
     state.revealed = true;
     renderCard();

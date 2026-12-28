@@ -125,7 +125,7 @@
       "faction": "troiani",
       "initials": "Pr",
       "city": "Troia / Ilio",
-      "bio": "Priamo è re di Troia, sposo di Ecuba e padre di Ettore e Paride. Riscatterà il corpo di Ettore.",
+      "bio": "Priamo è re di Troia e padre di Ettore e Paride. Riscatterà il corpo di Ettore.",
       "source": "p. 72"
     },
     {
@@ -378,7 +378,7 @@
     {
       "a": "apollo",
       "b": "crise",
-      "fromA": "sacerdote",
+      "fromA": "ha come sacerdote",
       "fromB": "sacerdote di",
       "source": "p. 74"
     },
@@ -468,7 +468,7 @@
       "id": "aulide",
       "name": "Aulide",
       "labelPos": "left",
-      "x": 318,
+      "x": 336,
       "y": 292,
       "description": "Aulide è indicata sulla mappa del libro, sulla costa greca.",
       "source": "p. 73"
