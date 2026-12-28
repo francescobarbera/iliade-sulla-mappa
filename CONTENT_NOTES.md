@@ -51,23 +51,25 @@ Seconda verifica: i nomi, i giorni, gli intervalli di libri e i luoghi sono stat
 
 ## Pagina 74
 
-| Fatto                                                                            | Dove compare nel sito      |
-| -------------------------------------------------------------------------------- | -------------------------- |
-| Libri I–IX: Achille, adirato contro Agamennone, si ritira dalla guerra           | Giorno 11                  |
-| Pestilenza provocata da Apollo                                                   | Giorni 1–9                 |
-| Agamennone offende Crise, sacerdote di Apollo                                    | Antefatto della cronologia |
-| Criseide è figlia di Crise, assegnata ad Agamennone come schiava                 | Personaggi e antefatto     |
-| Calcante: solo la restituzione di Criseide placa Apollo                          | Giorni 1–9                 |
-| Agamennone prende Briseide, schiava di Achille                                   | Giorno 11                  |
-| Achille si ritira con i Mirmidoni e Patroclo                                     | Giorno 11                  |
-| Odisseo, Diomede e Aiace sono guerrieri achei                                    | Personaggi                 |
-| Ettore, il più valoroso eroe troiano, arriva a incendiare le navi achee          | Giorno 21, dai libri I–IX  |
-| Libri X–XVII: Patroclo scende in campo e viene ucciso da Ettore                  | Giorno 28                  |
-| Cronologia: l'antefatto è l'offesa a Crise                                       | Prima tappa di Troia       |
-| Giorni 1–9: Apollo diffonde la peste nell'accampamento acheo                     | Giorni 1–9                 |
-| Giorno 11: Agamennone e Achille si affrontano in assemblea; Achille si ritira    | Giorno 11                  |
-| Giorno 18: Zeus promette a Teti, madre di Achille, di favorire i Troiani         | Giorno 18                  |
-| Giorno 21: Agamennone chiede ad Achille di tornare in battaglia; Achille rifiuta | Giorno 21                  |
+| Fatto                                                                            | Dove compare nel sito                                                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Libri I–IX: Achille, adirato contro Agamennone, si ritira dalla guerra           | Giorno 11                                                                |
+| Pestilenza provocata da Apollo                                                   | Giorni 1–9                                                               |
+| Agamennone offende Crise, sacerdote di Apollo                                    | Antefatto della cronologia                                               |
+| Criseide è figlia di Crise, assegnata ad Agamennone come schiava                 | Personaggi e antefatto                                                   |
+| Calcante: solo la restituzione di Criseide placa Apollo                          | Giorni 1–9, scheda di tappa di Calcante                                  |
+| Il libro non dice dove avviene l'offesa a Crise                                  | Tappa dell'antefatto: la scheda di Agamennone dice solo «Offende Crise.» |
+| Al giorno 11 Agamennone e Achille si affrontano in assemblea                     | Scheda di tappa di Agamennone: «In assemblea: ha preso Briseide.»        |
+| Agamennone prende Briseide, schiava di Achille                                   | Giorno 11                                                                |
+| Achille si ritira con i Mirmidoni e Patroclo                                     | Giorno 11                                                                |
+| Odisseo, Diomede e Aiace sono guerrieri achei                                    | Personaggi                                                               |
+| Ettore, il più valoroso eroe troiano, arriva a incendiare le navi achee          | Giorno 21, dai libri I–IX                                                |
+| Libri X–XVII: Patroclo scende in campo e viene ucciso da Ettore                  | Giorno 28                                                                |
+| Cronologia: l'antefatto è l'offesa a Crise                                       | Prima tappa di Troia                                                     |
+| Giorni 1–9: Apollo diffonde la peste nell'accampamento acheo                     | Giorni 1–9                                                               |
+| Giorno 11: Agamennone e Achille si affrontano in assemblea; Achille si ritira    | Giorno 11                                                                |
+| Giorno 18: Zeus promette a Teti, madre di Achille, di favorire i Troiani         | Giorno 18                                                                |
+| Giorno 21: Agamennone chiede ad Achille di tornare in battaglia; Achille rifiuta | Giorno 21                                                                |
 
 ## Pagina 75
 

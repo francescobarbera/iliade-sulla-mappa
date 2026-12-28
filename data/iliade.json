@@ -709,7 +709,7 @@
       },
       "paths": [],
       "where": {
-        "agamennone": "Nel campo acheo, dove offende Crise.",
+        "agamennone": "Offende Crise.",
         "crise": "Offeso da Agamennone.",
         "criseide": "Tenuta da Agamennone come schiava."
       },
@@ -748,7 +748,7 @@
       "where": {
         "apollo": "Manda la peste sul campo acheo.",
         "agamennone": "Nel campo acheo, colpito dalla peste.",
-        "calcante": "Nel campo acheo: chiede la restituzione di Criseide."
+        "calcante": "Annuncia che solo la restituzione di Criseide potrà placare Apollo."
       },
       "source": "p. 74"
     },
@@ -780,7 +780,7 @@
         "achille": "Si è ritirato per l'ira, con Patroclo.",
         "patroclo": "Con Achille, ritirato dalla guerra.",
         "briseide": "Presa da Agamennone.",
-        "agamennone": "Nel campo acheo: ha preso Briseide."
+        "agamennone": "In assemblea: ha preso Briseide."
       },
       "source": "p. 74"
     },

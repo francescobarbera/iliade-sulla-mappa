@@ -295,6 +295,14 @@ function renderTicks() {
   $("#next").disabled = state.level === 2 && state.stage === data.stagesTroy.length;
   $("#lv1").setAttribute("aria-pressed", state.level === 1 ? "true" : "false");
   $("#lv2").setAttribute("aria-pressed", state.level === 2 ? "true" : "false");
+  const active = ticks.querySelector('[aria-current="step"]');
+  if (active) {
+    active.scrollIntoView({
+      inline: "center",
+      block: "nearest",
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
+  }
 }
 
 function renderPlace() {

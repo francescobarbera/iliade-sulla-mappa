@@ -238,6 +238,12 @@ try {
         for (let i = 1; i < ticks.length; i += 1) {
           if (ticks[i].left < ticks[i - 1].right - 0.5) problems.push("tick overlap");
         }
+        const scroller = document.querySelector(".ticks").getBoundingClientRect();
+        const current = document
+          .querySelector('.tick[aria-current="step"]')
+          .getBoundingClientRect();
+        if (current.left < scroller.left - 1 || current.right > scroller.right + 1)
+          problems.push("active tick fuori dalla timeline");
         return problems;
       });
       if (mobile.length)
