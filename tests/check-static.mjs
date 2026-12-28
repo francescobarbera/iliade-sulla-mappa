@@ -1,0 +1,53 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+const errors = [];
+
+function walk(dir, acc = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === "node_modules" || name === ".git") continue;
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walk(path, acc);
+    else acc.push(path);
+  }
+  return acc;
+}
+
+const files = walk(root);
+const bannedExt = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff"];
+for (const file of files) {
+  const lower = file.toLowerCase();
+  if (bannedExt.some((ext) => lower.endsWith(ext))) {
+    errors.push(`file immagine non consentito: ${file.slice(root.length + 1)}`);
+  }
+}
+
+const html = readFileSync(join(root, "index.html"), "utf8");
+if (!html.includes('http-equiv="Content-Security-Policy"')) {
+  errors.push("manca il meta CSP");
+}
+if (!html.includes('name="referrer"')) errors.push("manca la referrer policy");
+if (/<script(?![^>]*\bsrc=)/i.test(html)) errors.push("script inline in index.html");
+if (/fonts\.googleapis|fonts\.gstatic|google-analytics|googletagmanager/i.test(html)) {
+  errors.push("riferimento di rete di terze parti in index.html");
+}
+
+const jsFiles = files.filter(
+  (file) => file.endsWith(".js") && !file.includes("/tests/"),
+);
+for (const file of jsFiles) {
+  const text = readFileSync(file, "utf8");
+  if (/\binnerHTML\b/.test(text))
+    errors.push(`innerHTML in ${file.slice(root.length + 1)}`);
+}
+
+const cname = readFileSync(join(root, "CNAME"), "utf8").trim();
+if (cname !== "iliade.barbera.me") errors.push(`CNAME inatteso: ${cname}`);
+
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exit(1);
+}
+console.log("Controlli statici ok.");

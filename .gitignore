@@ -1,0 +1,8 @@
+node_modules/
+_site/
+*.jpg
+*.jpeg
+*.png
+*.webp
+iliade-ref/
+iliade-mockup/
