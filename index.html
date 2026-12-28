@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>L'Iliade sulla mappa</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-achei" viewBox="0 0 24 24">
+          <path
+            d="M12 2.5 20 5v6.2c0 4.8-3.3 8.6-8 10.3-4.7-1.7-8-5.5-8-10.3V5z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 6.5v10M8 10.5h8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="i-troiani" viewBox="0 0 24 24">
+          <path
+            d="M4 21V9h2.5V6.5H9V9h2.5V6.5H14V9h2.5V6.5H19V9h1v12z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M10 21v-5a2 2 0 0 1 4 0v5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="i-dei" viewBox="0 0 24 24">
+          <path
+            d="M12 2.5l2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.9l-5.8 3.6 1.6-6.6-5.2-4.5 6.8-.6z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="i-neutro" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="8"
+            r="3.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="rose" viewBox="0 0 40 40" aria-hidden="true">
+          <circle
+            cx="20"
+            cy="20"
+            r="18"
+            fill="none"
+            stroke="#8A6A32"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="20"
+            cy="20"
+            r="13"
+            fill="none"
+            stroke="#8A6A32"
+            stroke-width="1"
+          />
+          <path d="M20 3 23 20 20 37 17 20z" fill="#2D5D7B" />
+          <path d="M3 20 20 17 37 20 20 23z" fill="#A83B2B" />
+          <circle cx="20" cy="20" r="2.5" fill="#F6EFE2" stroke="#231F1D" />
+        </svg>
+        <h1>
+          L'Iliade sulla mappa
+          <small>Atlante di studio · dalla mappa dell'Egeo a Troia</small>
+        </h1>
+      </div>
+      <div class="seg" role="group" aria-label="Scala della mappa">
+        <button type="button" id="lv1" aria-pressed="true">Egeo · Antefatto</button>
+        <button type="button" id="lv2" aria-pressed="false">Troia · 51 giorni</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filtra per fazione">
+        <button type="button" class="chip" data-f="tutti" aria-pressed="true">
+          Tutti
+        </button>
+        <button type="button" class="chip f-achei" data-f="achei" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-achei" /></svg>
+          Achei
+        </button>
+        <button
+          type="button"
+          class="chip f-troiani"
+          data-f="troiani"
+          aria-pressed="false"
+        >
+          <svg class="ico" aria-hidden="true"><use href="#i-troiani" /></svg>
+          Troiani
+        </button>
+        <button type="button" class="chip f-dei" data-f="dei" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-dei" /></svg>
+          Dèi
+        </button>
+      </div>
+      <div class="tools">
+        <button type="button" class="btn" id="btnRel">Relazioni</button>
+        <button type="button" class="btn" id="btnPers">Personaggi</button>
+        <button
+          type="button"
+          class="switch"
+          id="btnRip"
+          role="switch"
+          aria-checked="false"
+        >
+          <span>Modalità ripasso</span>
+          <span class="track" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <section class="mapwrap" id="mapwrap" aria-label="Mappa dell'Egeo, antefatto">
+        <div class="maplayer" id="layer1"></div>
+        <div class="maplayer" id="layer2" hidden></div>
+        <div class="scalebadge" id="scalebadge">Egeo · Antefatto</div>
+        <div class="legend" aria-hidden="true">
+          <span class="lg-achei"
+            ><svg class="ico"><use href="#i-achei" /></svg>Achei</span
+          >
+          <span class="lg-troiani"
+            ><svg class="ico"><use href="#i-troiani" /></svg>Troiani</span
+          >
+          <span class="lg-dei"
+            ><svg class="ico"><use href="#i-dei" /></svg>Dèi</span
+          >
+        </div>
+      </section>
+      <aside class="side">
+        <article class="card stagecard" id="stagecard" aria-live="polite"></article>
+        <article class="card placeinfo" id="placeinfo" hidden></article>
+      </aside>
+    </main>
+
+    <nav class="timeline" aria-label="Tappe della storia">
+      <button type="button" class="btn nav" id="prev" aria-label="Indietro">
+        ← <span class="word">Indietro</span>
+      </button>
+      <div class="ticks" id="ticks"></div>
+      <button type="button" class="btn nav primary" id="next" aria-label="Avanti">
+        <span class="word">Avanti</span> →
+      </button>
+    </nav>
+    <footer class="tiny">
+      Atlante di studio basato sul libro di testo (pp. 72–75)
+    </footer>
+
+    <div class="overlay" id="ovChar" hidden>
+      <div
+        class="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="charTitle"
+        id="dlgChar"
+      ></div>
+    </div>
+    <div class="overlay" id="ovRel" hidden>
+      <div
+        class="dialog wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="relTitle"
+        id="dlgRel"
+      ></div>
+    </div>
+    <div class="overlay" id="ovPers" hidden>
+      <div
+        class="dialog wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="persTitle"
+        id="dlgPers"
+      ></div>
+    </div>
+    <div class="sr" aria-live="polite" id="live"></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "iliade-sulla-mappa",
+  "private": true,
+  "type": "module",
+  "description": "Atlante di studio dell'Iliade basato sulle pp. 72-75 del libro di testo",
+  "scripts": {
+    "lint": "eslint js tests eslint.config.js && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node tests/validate-data.mjs && node tests/check-static.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "start": "python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "puppeteer-core": "26.3.0"
+  }
+}
