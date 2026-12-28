@@ -4,5 +4,7 @@ _site/
 *.jpeg
 *.png
 *.webp
+*.heic
+*.pdf
 iliade-ref/
 iliade-mockup/

@@ -32,7 +32,7 @@ function current() {
 }
 
 function factionLabel(character) {
-  if (character.faction === "dei") return character.female ? "Dèa" : "Dio";
+  if (character.faction === "dei") return character.female ? "Dea" : "Dio";
   if (character.faction === "neutro") return "";
   const faction = data.factions[character.faction];
   return character.female ? faction.oneFem : faction.one;
@@ -207,18 +207,19 @@ function renderCard() {
     answer.append(el("p", { text: stage.title }), list);
     quiz.append(reveal, answer);
     card.append(quiz);
-  } else {
-    card.append(el("h2", { text: stage.title }));
   }
+  card.append(el("h2", { text: stage.title }));
 
-  const expand = el("button", {
-    type: "button",
-    className: "expand",
-    id: "expand",
-    "aria-expanded": state.expanded ? "true" : "false",
-    text: state.expanded ? "Riduci ▴" : "Mostra dettagli ▾",
-  });
-  card.append(expand);
+  if (!state.ripasso) {
+    const expand = el("button", {
+      type: "button",
+      className: "expand",
+      id: "expand",
+      "aria-expanded": state.expanded ? "true" : "false",
+      text: state.expanded ? "Riduci ▴" : "Mostra dettagli ▾",
+    });
+    card.append(expand);
+  }
 
   const details = el("div", { className: "details" });
   if (state.ripasso) details.hidden = true;
@@ -451,7 +452,8 @@ function rememberFocus(node) {
 }
 
 function restoreFocus() {
-  if (lastFocus && document.contains(lastFocus)) {
+  const hidden = (node) => Boolean(node && node.closest("[hidden]"));
+  if (lastFocus && document.contains(lastFocus) && !hidden(lastFocus)) {
     lastFocus.focus();
     return;
   }
@@ -459,14 +461,14 @@ function restoreFocus() {
   let next = null;
   if (lastFocusHint.id) next = document.getElementById(lastFocusHint.id);
   if (!next && lastFocusHint.char) {
-    next = document.querySelector(
-      `.token[data-char="${lastFocusHint.char}"], .pchip[data-char="${lastFocusHint.char}"]`,
-    );
+    next =
+      document.querySelector(`.token[data-char="${lastFocusHint.char}"]`) ||
+      document.querySelector(`.pchip[data-char="${lastFocusHint.char}"]`);
   }
   if (!next && lastFocusHint.place) {
     next = document.querySelector(`.place[data-place="${lastFocusHint.place}"]`);
   }
-  if (next) next.focus();
+  if (next && !hidden(next)) next.focus();
   else $("#btnPers")?.focus();
 }
 
@@ -592,29 +594,42 @@ function relLinks(id) {
   return data.relations.filter((rel) => rel.a === id || rel.b === id);
 }
 
-function pillBoxesFromDom(wrap) {
-  const wrapBox = wrap.getBoundingClientRect();
-  return [...wrap.querySelectorAll(".relnode")].map((node) => {
+function screenBoxes(wrap) {
+  const nodes = [
+    ...wrap.querySelectorAll(".relnode"),
+    ...[...wrap.querySelectorAll("svg text")].filter(
+      (node) => !node.closest("g.rel-label"),
+    ),
+  ];
+  return nodes.map((node) => {
     const box = node.getBoundingClientRect();
     return {
-      x: ((box.left + box.width / 2 - wrapBox.left) / wrapBox.width) * 1000,
-      y: ((box.top + box.height / 2 - wrapBox.top) / wrapBox.height) * 640,
-      w: (box.width / wrapBox.width) * 1000 + 10,
-      h: (box.height / wrapBox.height) * 640 + 10,
+      left: box.left - 4,
+      top: box.top - 4,
+      right: box.right + 4,
+      bottom: box.bottom + 4,
     };
   });
 }
 
-function overlaps(a, b) {
+function rectsOverlap(a, b) {
   return !(
-    a.x + a.w / 2 < b.x - b.w / 2 ||
-    a.x - a.w / 2 > b.x + b.w / 2 ||
-    a.y + a.h / 2 < b.y - b.h / 2 ||
-    a.y - a.h / 2 > b.y + b.h / 2
+    a.right <= b.left ||
+    a.left >= b.right ||
+    a.bottom <= b.top ||
+    a.top >= b.bottom
   );
 }
 
-function placeLabel(a, b, text, occupied) {
+function svgPointToScreen(svg, x, y) {
+  const point = svg.createSVGPoint();
+  point.x = x;
+  point.y = y;
+  const screen = point.matrixTransform(svg.getScreenCTM());
+  return screen;
+}
+
+function placeLabel(svg, a, b, text, occupied) {
   const width = Math.max(56, text.length * 8.2 + 18);
   const height = 28;
   const mx = (a[0] + b[0]) / 2;
@@ -625,17 +640,26 @@ function placeLabel(a, b, text, occupied) {
   const px = -dy / len;
   const py = dx / len;
   const candidates = [];
-  for (const dist of [0, 28, 42, 58, 76, 96]) {
+  for (const dist of [0, 24, 40, 56, 74, 96, 120]) {
     candidates.push([mx + px * dist, my + py * dist]);
     candidates.push([mx - px * dist, my - py * dist]);
   }
-  for (const t of [0.32, 0.68, 0.22, 0.78]) {
+  for (const t of [0.28, 0.72, 0.18, 0.82, 0.5]) {
     candidates.push([a[0] + dx * t, a[1] + dy * t]);
   }
+  const ctm = svg.getScreenCTM();
+  const scaleX = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
+  const scaleY = ctm ? Math.hypot(ctm.c, ctm.d) : 1;
   for (const [x, y] of candidates) {
-    const box = { x, y, w: width, h: height };
-    if (x < 36 || x > 964 || y < 24 || y > 616) continue;
-    if (occupied.some((other) => overlaps(box, other))) continue;
+    if (x < 28 || x > 972 || y < 20 || y > 620) continue;
+    const screen = svgPointToScreen(svg, x, y);
+    const box = {
+      left: screen.x - (width * scaleX) / 2,
+      right: screen.x + (width * scaleX) / 2,
+      top: screen.y - (height * scaleY) / 2,
+      bottom: screen.y + (height * scaleY) / 2,
+    };
+    if (occupied.some((other) => rectsOverlap(box, other))) continue;
     occupied.push(box);
     return { x, y, w: width };
   }
@@ -704,7 +728,7 @@ function renderRel() {
   const svg = svgEl("svg", {
     viewBox: "0 0 1000 640",
     "aria-hidden": "true",
-    preserveAspectRatio: "xMidYMid meet",
+    preserveAspectRatio: "none",
   });
   svg.append(
     svgEl("ellipse", {
@@ -745,7 +769,7 @@ function renderRel() {
   });
   for (const [x, y, fill, text] of [
     [200, 590, "#24578A", "Achei"],
-    [535, 300, "#6B4A0E", "Dèi"],
+    [545, 600, "#6B4A0E", "Dèi"],
     [835, 590, "#A83B2B", "Troiani"],
   ]) {
     const node = svgEl("text", {
@@ -819,32 +843,21 @@ function renderRel() {
   }
 
   const mobile = el("div", { className: "relmobile" });
-  mobile.append(
-    island("Dèi", [
-      "zeus",
-      "teti",
-      "apollo",
-      "era",
-      "atena",
-      "afrodite",
-      "eris",
-      "efesto",
-    ]),
-    island("Achei", [
-      "achille",
-      "patroclo",
-      "agamennone",
-      "menelao",
-      "odisseo",
-      "diomede",
-      "aiace",
-      "elena",
-      "briseide",
-      "calcante",
-    ]),
-    island("Troiani", ["priamo", "ecuba", "ettore", "paride"]),
-    island("Altri", ["crise", "criseide", "peleo"]),
-  );
+  for (const [title, faction] of [
+    ["Dèi", "dei"],
+    ["Achei", "achei"],
+    ["Troiani", "troiani"],
+    ["Altri", "neutro"],
+  ]) {
+    mobile.append(
+      island(
+        title,
+        data.characters
+          .filter((character) => character.faction === faction)
+          .map((character) => character.id),
+      ),
+    );
+  }
   dialog.append(mobile);
   dialog.append(el("p", { className: "relhint", text: "Eris lancia la mela d'oro." }));
   if (relSel) {
@@ -864,13 +877,17 @@ function layoutRelationLabels() {
   const svg = wrap && wrap.querySelector("svg");
   if (!wrap || !svg || !relSel || wrap.clientWidth === 0) return;
   svg.querySelectorAll("g.rel-label").forEach((node) => node.remove());
-  const occupied = pillBoxesFromDom(wrap);
+  const occupied = screenBoxes(wrap);
+  const drawnPairs = new Set();
   for (const rel of relLinks(relSel)) {
+    const pair = [rel.a, rel.b].sort().join("-");
+    if (drawnPairs.has(pair)) continue;
+    drawnPairs.add(pair);
     const a = data.relationLayout[rel.a];
     const b = data.relationLayout[rel.b];
     if (!a || !b) continue;
     const label = rel.a === relSel ? rel.fromA : rel.fromB;
-    const placed = placeLabel(a, b, label, occupied);
+    const placed = placeLabel(svg, a, b, label, occupied);
     if (!placed) continue;
     const group = svgEl("g", { className: "rel-label" });
     group.append(
@@ -919,30 +936,17 @@ function openPers() {
     }),
     el("h2", { id: "persTitle", text: "Personaggi" }),
   );
-  const groups = [
-    [
-      "Achei",
-      [
-        "achille",
-        "patroclo",
-        "agamennone",
-        "menelao",
-        "odisseo",
-        "diomede",
-        "aiace",
-        "elena",
-        "briseide",
-        "calcante",
-      ],
-    ],
-    ["Troiani", ["priamo", "ecuba", "ettore", "paride"]],
-    ["Dèi", ["teti", "zeus", "apollo", "era", "atena", "afrodite", "eris", "efesto"]],
-    ["Altri", ["crise", "criseide", "peleo"]],
-  ];
-  for (const [title, ids] of groups) {
+  for (const [title, faction] of [
+    ["Achei", "achei"],
+    ["Troiani", "troiani"],
+    ["Dèi", "dei"],
+    ["Altri", "neutro"],
+  ]) {
     dialog.append(el("h3", { text: title }));
     const list = el("div", { className: "plist" });
-    for (const id of ids) list.append(characterChip(id));
+    for (const character of data.characters) {
+      if (character.faction === faction) list.append(characterChip(character.id));
+    }
     dialog.append(list);
   }
   showOverlay("#ovPers", dialog);
@@ -963,7 +967,7 @@ function onClick(event) {
   if (button.dataset.char) {
     const overlay = button.closest(".overlay");
     if (overlay && overlay.id !== "ovChar") {
-      rememberFocus(lastFocus);
+      rememberFocus(overlay.id === "ovPers" ? $("#btnPers") : $("#btnRel"));
       overlay.hidden = true;
     } else {
       rememberFocus(button);
@@ -982,9 +986,11 @@ function onClick(event) {
     return;
   }
   if (button.dataset.place) {
-    state.place = state.place === button.dataset.place ? null : button.dataset.place;
+    const placeId = button.dataset.place;
+    state.place = state.place === placeId ? null : placeId;
     renderMap(false);
     renderPlace();
+    document.querySelector(`.place[data-place="${placeId}"]`)?.focus();
     return;
   }
   if (button.dataset.stage) {
@@ -1103,6 +1109,9 @@ async function init() {
   $("#layer2").append(buildTroyMap());
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKey);
+  window.addEventListener("resize", () => {
+    if (!$("#ovRel").hidden) layoutRelationLabels();
+  });
 
   const params = new URLSearchParams(location.search);
   const level = params.get("level") === "2" ? 2 : 1;

@@ -6,7 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "data/iliade.json"), "utf8"));
 
 const errors = [];
-const sourceOk = /^(p\. 7[2-5]|pp\. 72–75)$/;
+const sourceOk = /^(p\. 7[2-5]|pp\. 7[2-5](, 7[2-5])*|pp\. 72–75)$/;
 
 function needSource(entry, label) {
   if (!entry || typeof entry.source !== "string" || !sourceOk.test(entry.source)) {
@@ -28,12 +28,16 @@ for (const character of data.characters) {
   }
 }
 
+const relationPairs = new Set();
 for (const [index, rel] of data.relations.entries()) {
   needSource(rel, `relazione ${index}`);
   if (!characterIds.has(rel.a) || !characterIds.has(rel.b)) {
     errors.push(`relazione ${index}: id inesistente (${rel.a}, ${rel.b})`);
   }
   if (!rel.fromA || !rel.fromB) errors.push(`relazione ${index}: etichette mancanti`);
+  const pair = [rel.a, rel.b].sort().join("-");
+  if (relationPairs.has(pair)) errors.push(`relazione duplicata: ${pair}`);
+  relationPairs.add(pair);
 }
 
 function checkPlaces(list, label) {

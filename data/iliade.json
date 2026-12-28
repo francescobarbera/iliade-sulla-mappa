@@ -6,15 +6,30 @@
     "source": "pp. 72–75"
   },
   "factions": {
-    "achei": { "label": "Achei", "one": "Acheo", "oneFem": "Achea", "source": "p. 72" },
+    "achei": {
+      "label": "Achei",
+      "one": "Acheo",
+      "oneFem": "Achea",
+      "source": "p. 72"
+    },
     "troiani": {
       "label": "Troiani",
       "one": "Troiano",
       "oneFem": "Troiana",
       "source": "p. 72"
     },
-    "dei": { "label": "Dèi", "one": "Dio", "oneFem": "Dèa", "source": "p. 73" },
-    "neutro": { "label": "Altri", "one": "", "oneFem": "", "source": "p. 74" }
+    "dei": {
+      "label": "Dèi",
+      "one": "Dio",
+      "oneFem": "Dea",
+      "source": "p. 73"
+    },
+    "neutro": {
+      "label": "Altri",
+      "one": "",
+      "oneFem": "",
+      "source": "p. 74"
+    }
   },
   "characters": [
     {
@@ -23,7 +38,7 @@
       "faction": "achei",
       "initials": "Ac",
       "bio": "Achille è l'eroe più forte tra gli Achei. Teti è sua madre. Patroclo è il suo più grande amico.",
-      "source": "p. 72"
+      "source": "pp. 72, 74, 75"
     },
     {
       "id": "patroclo",
@@ -31,7 +46,7 @@
       "faction": "achei",
       "initials": "Pa",
       "bio": "Patroclo è il più grande amico di Achille. Viene ucciso da Ettore.",
-      "source": "p. 72"
+      "source": "pp. 72, 74, 75"
     },
     {
       "id": "agamennone",
@@ -39,8 +54,8 @@
       "faction": "achei",
       "initials": "Ag",
       "city": "Micene",
-      "bio": "Agamennone è re di Micene e fratello di Menelao. Chiama a raccolta i principi greci per la spedizione contro Troia.",
-      "source": "p. 72"
+      "bio": "Agamennone è re di Micene e fratello di Menelao. Chiama a raccolta i principi achei per la spedizione contro Troia.",
+      "source": "pp. 72, 74"
     },
     {
       "id": "menelao",
@@ -49,7 +64,7 @@
       "initials": "Me",
       "city": "Sparta",
       "bio": "Menelao è re di Sparta, sposo di Elena e fratello di Agamennone.",
-      "source": "p. 72"
+      "source": "pp. 72, 73"
     },
     {
       "id": "odisseo",
@@ -83,12 +98,12 @@
       "female": true,
       "city": "Sparta",
       "bio": "Elena è la moglie di Menelao, re di Sparta. Paride la rapisce e la conduce a Troia.",
-      "source": "p. 72"
+      "source": "pp. 72, 73"
     },
     {
       "id": "briseide",
       "name": "Briseide",
-      "faction": "achei",
+      "faction": "neutro",
       "initials": "Br",
       "female": true,
       "bio": "Briseide è la schiava di Achille. Agamennone la prende in cambio di Criseide.",
@@ -126,7 +141,7 @@
       "initials": "Pr",
       "city": "Troia / Ilio",
       "bio": "Priamo è re di Troia e padre di Ettore e Paride. Riscatterà il corpo di Ettore.",
-      "source": "p. 72"
+      "source": "pp. 72, 75"
     },
     {
       "id": "ecuba",
@@ -145,7 +160,7 @@
       "initials": "Et",
       "city": "Troia / Ilio",
       "bio": "Ettore è figlio di Priamo e fratello di Paride. È il più valoroso eroe troiano. Uccide Patroclo.",
-      "source": "p. 72"
+      "source": "pp. 72, 74, 75"
     },
     {
       "id": "paride",
@@ -154,7 +169,7 @@
       "initials": "Pd",
       "city": "Troia / Ilio",
       "bio": "Paride è figlio di Priamo e fratello di Ettore. Giudica Era, Atena e Afrodite, poi rapisce Elena.",
-      "source": "p. 72"
+      "source": "pp. 72, 73"
     },
     {
       "id": "teti",
@@ -163,7 +178,7 @@
       "initials": "Te",
       "female": true,
       "bio": "Teti sposa Peleo. È la madre di Achille. Zeus le promette di favorire i Troiani.",
-      "source": "p. 73"
+      "source": "pp. 73, 74"
     },
     {
       "id": "peleo",
@@ -179,7 +194,7 @@
       "faction": "dei",
       "initials": "Ze",
       "bio": "Zeus è il padre degli dèi. Decide che sarà Paride a scegliere tra le tre dee. Promette a Teti di favorire i Troiani.",
-      "source": "p. 73"
+      "source": "pp. 73, 74"
     },
     {
       "id": "apollo",
@@ -195,7 +210,7 @@
       "faction": "dei",
       "initials": "Er",
       "female": true,
-      "bio": "Era è una delle tre dee del giudizio. Promette a Paride di farlo diventare il più ricco.",
+      "bio": "Era è una delle tre dee del giudizio. Promette a Paride di farlo diventare il più potente e il più ricco.",
       "source": "p. 73"
     },
     {
@@ -369,13 +384,6 @@
       "source": "p. 75"
     },
     {
-      "a": "priamo",
-      "b": "ettore",
-      "fromA": "riscatta il corpo",
-      "fromB": "corpo riscattato",
-      "source": "p. 75"
-    },
-    {
       "a": "apollo",
       "b": "crise",
       "fromA": "ha come sacerdote",
@@ -447,22 +455,22 @@
     {
       "id": "micene",
       "name": "Micene",
-      "labelPos": "above",
+      "labelPos": "right",
       "x": 248,
       "y": 528,
       "description": "Micene è la città di Agamennone.",
       "who": ["agamennone"],
-      "source": "p. 72"
+      "source": "pp. 72, 73"
     },
     {
       "id": "sparta",
       "name": "Sparta",
-      "labelPos": "above",
+      "labelPos": "right",
       "x": 286,
       "y": 638,
       "description": "Sparta è la città di Menelao ed Elena.",
       "who": ["menelao", "elena"],
-      "source": "p. 72"
+      "source": "pp. 72, 73"
     },
     {
       "id": "aulide",
@@ -482,7 +490,7 @@
       "y": 248,
       "description": "Troia, detta anche Ilio, è la città di Priamo. Il titolo Iliade deriva da Ilio.",
       "who": ["priamo", "ecuba", "ettore", "paride"],
-      "source": "p. 72"
+      "source": "pp. 72, 75"
     }
   ],
   "placesTroy": [
@@ -502,7 +510,7 @@
       "short": "Tende",
       "labelPos": "above",
       "x": 172,
-      "y": 530,
+      "y": 510,
       "description": "Le tende di Achille, dove Priamo si reca a riscattare il corpo di Ettore.",
       "source": "p. 75"
     },
@@ -510,9 +518,9 @@
       "id": "navi",
       "name": "Navi achee",
       "short": "Navi",
-      "labelPos": "above",
-      "x": 300,
-      "y": 600,
+      "labelPos": "right",
+      "x": 340,
+      "y": 610,
       "description": "Le navi achee, che Ettore arriva a incendiare.",
       "source": "p. 74"
     },
@@ -536,7 +544,10 @@
       "lines": ["Teti e Peleo si sposano."],
       "quiz": "Chi si sposa all'inizio dell'antefatto?",
       "quizAnswer": "Teti e Peleo",
-      "positions": { "teti": [430, 168], "peleo": [530, 198] },
+      "positions": {
+        "teti": [430, 168],
+        "peleo": [530, 198]
+      },
       "paths": [],
       "where": {
         "teti": "Alle sue nozze con Peleo.",
@@ -555,9 +566,20 @@
       ],
       "quiz": "Che cosa lancia Eris?",
       "quizAnswer": "Una mela d'oro",
-      "positions": { "teti": [420, 150], "peleo": [530, 150], "eris": [478, 268] },
+      "positions": {
+        "teti": [420, 150],
+        "peleo": [530, 150],
+        "eris": [478, 268]
+      },
       "paths": [],
-      "events": [{ "x": 478, "y": 330, "text": "Mela d'oro", "kind": "apple" }],
+      "events": [
+        {
+          "x": 478,
+          "y": 330,
+          "text": "Mela d'oro",
+          "kind": "apple"
+        }
+      ],
       "where": {
         "teti": "Alle sue nozze con Peleo.",
         "peleo": "Alle sue nozze con Teti.",
@@ -572,7 +594,7 @@
       "title": "Il giudizio di Paride",
       "lines": [
         "Zeus decide che sarà Paride a scegliere.",
-        "Era promette di farlo diventare il più ricco, Atena il più saggio, Afrodite l'amore della donna più bella.",
+        "Era promette di farlo diventare il più potente e il più ricco, Atena il più saggio, Afrodite l'amore della donna più bella.",
         "Paride sceglie Afrodite."
       ],
       "quiz": "Chi sceglie Paride tra le tre dee?",
@@ -584,7 +606,12 @@
         "afrodite": [635, 148],
         "zeus": [500, 78]
       },
-      "paths": [{ "d": "M800 250 C 760 250, 730 255, 710 262", "faction": "troiani" }],
+      "paths": [
+        {
+          "d": "M800 250 C 760 250, 730 255, 710 262",
+          "faction": "troiani"
+        }
+      ],
       "where": {
         "paride": "Davanti a Era, Atena e Afrodite, che giudica.",
         "era": "Davanti a Paride, che la giudica.",
@@ -605,9 +632,21 @@
       ],
       "quiz": "Dove va Paride e chi rapisce?",
       "quizAnswer": "Va a Sparta e rapisce Elena",
-      "positions": { "paride": [360, 560], "elena": [300, 620], "menelao": [230, 575] },
-      "labels": { "menelao": "left", "elena": "below" },
-      "paths": [{ "d": "M790 270 C 700 400, 520 520, 380 575", "faction": "troiani" }],
+      "positions": {
+        "paride": [360, 560],
+        "elena": [300, 620],
+        "menelao": [230, 575]
+      },
+      "labels": {
+        "menelao": "left",
+        "elena": "below"
+      },
+      "paths": [
+        {
+          "d": "M790 270 C 700 400, 520 520, 380 575",
+          "faction": "troiani"
+        }
+      ],
       "where": {
         "paride": "A Sparta, dove rapisce Elena.",
         "elena": "A Sparta: Paride la rapisce.",
@@ -622,18 +661,30 @@
       "title": "La spedizione contro Troia",
       "lines": [
         "Menelao si reca dal fratello Agamennone, re di Micene.",
-        "Agamennone chiama a raccolta i principi greci per organizzare una spedizione contro Troia."
+        "Agamennone chiama a raccolta i principi achei per organizzare una spedizione contro Troia."
       ],
-      "quiz": "Chi chiama a raccolta i principi greci?",
+      "quiz": "Chi chiama a raccolta i principi achei?",
       "quizAnswer": "Agamennone",
-      "positions": { "agamennone": [248, 500], "menelao": [286, 610] },
-      "labels": { "agamennone": "left", "menelao": "left" },
+      "positions": {
+        "agamennone": [248, 500],
+        "menelao": [286, 610]
+      },
+      "labels": {
+        "agamennone": "left",
+        "menelao": "left"
+      },
       "paths": [
-        { "d": "M286 620 C 270 580, 255 545, 248 512", "faction": "achei" },
-        { "d": "M270 500 C 420 430, 620 320, 790 260", "faction": "achei" }
+        {
+          "d": "M286 620 C 270 580, 255 545, 248 512",
+          "faction": "achei"
+        },
+        {
+          "d": "M270 500 C 420 430, 620 320, 790 260",
+          "faction": "achei"
+        }
       ],
       "where": {
-        "agamennone": "A Micene: chiama a raccolta i principi greci.",
+        "agamennone": "A Micene: chiama a raccolta i principi achei.",
         "menelao": "Si reca dal fratello Agamennone."
       },
       "source": "p. 72"
@@ -659,8 +710,8 @@
       "paths": [],
       "where": {
         "agamennone": "Nel campo acheo, dove offende Crise.",
-        "crise": "Nel campo acheo, offeso da Agamennone.",
-        "criseide": "Nel campo acheo, tenuta da Agamennone."
+        "crise": "Offeso da Agamennone.",
+        "criseide": "Tenuta da Agamennone come schiava."
       },
       "source": "p. 74"
     },
@@ -680,8 +731,20 @@
         "agamennone": [330, 410],
         "calcante": [280, 450]
       },
-      "paths": [{ "d": "M630 90 C 560 180, 450 280, 340 380", "faction": "dei" }],
-      "events": [{ "x": 372, "y": 500, "text": "Peste", "kind": "plague" }],
+      "paths": [
+        {
+          "d": "M630 90 C 560 180, 450 280, 340 380",
+          "faction": "dei"
+        }
+      ],
+      "events": [
+        {
+          "x": 372,
+          "y": 500,
+          "text": "Peste",
+          "kind": "plague"
+        }
+      ],
       "where": {
         "apollo": "Manda la peste sul campo acheo.",
         "agamennone": "Nel campo acheo, colpito dalla peste.",
@@ -707,7 +770,12 @@
         "briseide": [300, 460],
         "agamennone": [390, 390]
       },
-      "paths": [{ "d": "M250 420 C 290 430, 310 435, 330 438", "faction": "achei" }],
+      "paths": [
+        {
+          "d": "M250 420 C 290 430, 310 435, 330 438",
+          "faction": "achei"
+        }
+      ],
       "where": {
         "achille": "Si è ritirato per l'ira, con Patroclo.",
         "patroclo": "Con Achille, ritirato dalla guerra.",
@@ -726,7 +794,10 @@
       ],
       "quiz": "Che cosa promette Zeus a Teti?",
       "quizAnswer": "Di favorire i Troiani in battaglia",
-      "positions": { "zeus": [440, 58], "teti": [560, 58] },
+      "positions": {
+        "zeus": [440, 58],
+        "teti": [560, 58]
+      },
       "paths": [],
       "where": {
         "zeus": "Promette a Teti di favorire i Troiani.",
@@ -752,8 +823,20 @@
         "agamennone": [330, 420],
         "ettore": [500, 560]
       },
-      "paths": [{ "d": "M800 400 C 720 480, 620 540, 530 575", "faction": "troiani" }],
-      "events": [{ "x": 430, "y": 640, "text": "Navi in fiamme", "kind": "fire" }],
+      "paths": [
+        {
+          "d": "M800 400 C 720 480, 620 540, 530 575",
+          "faction": "troiani"
+        }
+      ],
+      "events": [
+        {
+          "x": 430,
+          "y": 640,
+          "text": "Navi in fiamme",
+          "kind": "fire"
+        }
+      ],
       "where": {
         "achille": "Rifiuta di tornare in battaglia.",
         "patroclo": "Con Achille, ritirato dalla guerra.",
@@ -780,8 +863,14 @@
         "achille": [150, 390]
       },
       "paths": [
-        { "d": "M230 410 C 320 410, 420 420, 480 428", "faction": "achei" },
-        { "d": "M800 370 C 720 380, 660 400, 620 420", "faction": "troiani" }
+        {
+          "d": "M230 410 C 320 410, 420 420, 480 428",
+          "faction": "achei"
+        },
+        {
+          "d": "M800 370 C 720 380, 660 400, 620 420",
+          "faction": "troiani"
+        }
       ],
       "dead": ["patroclo"],
       "where": {
@@ -789,7 +878,7 @@
         "ettore": "In battaglia, dove uccide Patroclo.",
         "achille": "Decide di tornare a combattere."
       },
-      "source": "p. 75"
+      "source": "pp. 74, 75"
     },
     {
       "id": "ettore",
@@ -812,8 +901,14 @@
       },
       "dead": ["ettore"],
       "paths": [
-        { "d": "M230 420 C 360 420, 500 420, 600 420", "faction": "achei" },
-        { "d": "M640 90 C 640 200, 640 320, 640 400", "faction": "dei" },
+        {
+          "d": "M230 420 C 360 420, 500 420, 600 420",
+          "faction": "achei"
+        },
+        {
+          "d": "M640 90 C 640 200, 640 320, 640 400",
+          "faction": "dei"
+        },
         {
           "d": "M770 250 C 880 250, 905 330, 905 420 C 905 520, 860 560, 790 555 C 740 550, 735 470, 760 420",
           "faction": "achei",
@@ -824,8 +919,8 @@
         "achille": "Davanti alle mura di Troia: ha ucciso Ettore.",
         "ettore": "Davanti alle mura: è stato ucciso da Achille.",
         "efesto": "Ha forgiato le nuove armi di Achille.",
-        "priamo": "Sulle mura, vede lo scempio del figlio.",
-        "ecuba": "Sulle mura, vede lo scempio del figlio."
+        "priamo": "Sotto gli occhi dei genitori, intorno alle mura di Troia.",
+        "ecuba": "Sotto gli occhi dei genitori, intorno alle mura di Troia."
       },
       "source": "p. 75"
     },
@@ -841,10 +936,23 @@
       ],
       "quiz": "Cosa fa Priamo al giorno 43?",
       "quizAnswer": "Riscatta il corpo di Ettore",
-      "positions": { "achille": [140, 360], "priamo": [280, 430] },
-      "paths": [{ "d": "M800 330 C 650 330, 480 360, 300 392", "faction": "troiani" }],
+      "positions": {
+        "achille": [140, 360],
+        "priamo": [280, 430]
+      },
+      "paths": [
+        {
+          "d": "M800 330 C 650 330, 480 360, 300 392",
+          "faction": "troiani"
+        }
+      ],
       "events": [
-        { "x": 520, "y": 500, "text": "Funerali di Patroclo", "kind": "flame" }
+        {
+          "x": 520,
+          "y": 500,
+          "text": "Funerali di Patroclo",
+          "kind": "flame"
+        }
       ],
       "where": {
         "achille": "Alle sue tende, dove riceve Priamo.",
@@ -878,7 +986,14 @@
       "quizAnswer": "Ettore viene cremato",
       "positions": {},
       "paths": [],
-      "events": [{ "x": 835, "y": 430, "text": "Funerali di Ettore", "kind": "flame" }],
+      "events": [
+        {
+          "x": 700,
+          "y": 430,
+          "text": "Funerali di Ettore",
+          "kind": "flame"
+        }
+      ],
       "where": {},
       "source": "p. 75"
     },
@@ -901,30 +1016,30 @@
     }
   ],
   "relationLayout": {
-    "peleo": [95, 105],
-    "achille": [250, 130],
-    "patroclo": [340, 230],
-    "briseide": [90, 230],
-    "criseide": [78, 300],
-    "calcante": [200, 300],
-    "agamennone": [210, 385],
-    "menelao": [320, 400],
-    "odisseo": [90, 400],
-    "diomede": [90, 470],
-    "aiace": [200, 470],
-    "elena": [310, 500],
-    "eris": [430, 70],
-    "era": [530, 58],
-    "zeus": [640, 70],
-    "atena": [430, 155],
-    "apollo": [530, 150],
-    "teti": [640, 175],
-    "afrodite": [470, 230],
-    "efesto": [600, 250],
-    "paride": [770, 145],
-    "ettore": [900, 145],
-    "priamo": [770, 300],
-    "ecuba": [900, 300],
-    "crise": [835, 455]
+    "peleo": [120, 78],
+    "achille": [280, 78],
+    "briseide": [120, 168],
+    "patroclo": [280, 168],
+    "criseide": [120, 258],
+    "calcante": [280, 258],
+    "odisseo": [120, 348],
+    "agamennone": [290, 348],
+    "diomede": [120, 438],
+    "menelao": [290, 438],
+    "aiace": [120, 528],
+    "elena": [280, 528],
+    "eris": [430, 72],
+    "era": [545, 72],
+    "zeus": [660, 72],
+    "atena": [430, 168],
+    "apollo": [545, 168],
+    "teti": [660, 168],
+    "afrodite": [455, 268],
+    "efesto": [620, 268],
+    "paride": [790, 110],
+    "ettore": [920, 110],
+    "priamo": [790, 230],
+    "ecuba": [920, 230],
+    "crise": [855, 360]
   }
 }

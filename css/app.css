@@ -1467,8 +1467,8 @@ footer.tiny {
   }
 
   .tick {
-    flex: 0 0 36px;
-    min-width: 36px;
+    flex: 0 0 44px;
+    min-width: 44px;
     min-height: 48px;
     justify-content: center;
   }
@@ -1479,8 +1479,8 @@ footer.tiny {
   }
 
   .tick .t {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
 
   .relwrap {
