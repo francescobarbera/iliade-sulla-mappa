@@ -7,10 +7,13 @@ Atlante interattivo per studiare l'Iliade. I contenuti sono basati sulle **pp. 7
 ## Cosa fa
 
 - Mostra l'antefatto e i 51 giorni su una mappa a schermo intero.
+- Alla prima visita spiega, in tre frasi, cosa si vede e cosa si può fare.
+- Mostra una didascalia «Cosa vedi» per ogni tappa, senza aprire i dettagli.
 - Lascia scorrere la linea del tempo: le pedine si spostano da una tappa all'altra.
 - Spiega i collegamenti «Perché succede», nella forma «X, quindi Y», con la pagina.
 - Ferma il racconto su quattro domande «Fermati e rifletti», poi mostra cosa dice il libro.
 - Apre i dettagli della tappa e le schede dei personaggi.
+- Il pulsante «?» riapre le istruzioni. La chiusura del benvenuto e il suggerimento sul cursore restano nel browser, senza cookie.
 
 Ogni voce dei dati indica la pagina di provenienza. I fatti e le scelte di contenuto sono in [CONTENT_NOTES.md](CONTENT_NOTES.md).
 
@@ -42,7 +45,7 @@ Lo smoke test usa Chrome o Chromium già installato.
 
 ## Privacy
 
-Sito statico, senza backend, cookie, analytics o richieste a terzi. I caratteri sono ospitati nel repository. La Content-Security-Policy è nel tag meta della pagina.
+Sito statico, senza backend, cookie, analytics o richieste a terzi. Il browser può ricordare solo che il benvenuto è stato chiuso e che il suggerimento sul cursore è già comparso. I caratteri sono ospitati nel repository. La Content-Security-Policy è nel tag meta della pagina.
 
 ## Pubblicazione
 

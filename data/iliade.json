@@ -326,10 +326,12 @@
       "short": "Nozze",
       "lines": ["Si tiene il banchetto per il matrimonio di Teti e Peleo."],
       "positions": {
-        "teti": [47, 43, 38, 43],
-        "peleo": [59, 43, 62, 43]
+        "teti": [47, 48, 38, 50],
+        "peleo": [59, 48, 62, 50]
       },
-      "source": "p. 73"
+      "source": "p. 73",
+      "caption": "Si tiene il banchetto per il matrimonio di Teti e Peleo.",
+      "captionSource": "p. 73"
     },
     {
       "id": "mela",
@@ -345,18 +347,20 @@
         "Era, Atena e Afrodite dichiarano ciascuna di essere la più bella."
       ],
       "positions": {
-        "eris": [52, 32, 50, 29],
-        "era": [43, 55, 24, 55],
-        "atena": [54, 55, 50, 55],
-        "afrodite": [65, 55, 76, 55]
+        "eris": [52, 46, 50, 40],
+        "era": [42, 60, 24, 58],
+        "atena": [53, 60, 50, 58],
+        "afrodite": [64, 60, 76, 58]
       },
       "event": {
         "text": "Mela d'oro",
         "kind": "apple",
-        "pos": [52, 70, 50, 73],
+        "pos": [52, 72, 50, 69],
         "source": "p. 73"
       },
-      "source": "p. 73"
+      "source": "p. 73",
+      "caption": "Eris lancia una mela d'oro. Sulla mela è scritto «Alla più bella».",
+      "captionSource": "p. 73"
     },
     {
       "id": "giudizio",
@@ -372,13 +376,15 @@
         "Paride dà la mela ad Afrodite."
       ],
       "positions": {
-        "zeus": [53, 25, 50, 23],
-        "era": [41, 43, 22, 45],
-        "atena": [53, 43, 50, 45],
-        "afrodite": [65, 43, 78, 45],
-        "paride": [53, 65, 50, 70]
+        "zeus": [53, 42, 50, 38],
+        "era": [41, 54, 22, 52],
+        "atena": [53, 54, 50, 52],
+        "afrodite": [65, 54, 78, 52],
+        "paride": [53, 66, 50, 62]
       },
-      "source": "p. 73"
+      "source": "p. 73",
+      "caption": "Zeus sceglie Paride. Paride dà la mela ad Afrodite.",
+      "captionSource": "p. 73"
     },
     {
       "id": "sparta",
@@ -396,7 +402,9 @@
         "elena": [35, 80, 53, 80],
         "menelao": [16, 65, 20, 61]
       },
-      "source": "p. 73"
+      "source": "p. 73",
+      "caption": "Paride rapisce Elena e la conduce a Troia.",
+      "captionSource": "p. 73"
     },
     {
       "id": "spedizione",
@@ -418,7 +426,9 @@
         "paride": [76, 34, 72, 27],
         "elena": [86, 43, 82, 44]
       },
-      "source": "pp. 72, 73, 74"
+      "source": "pp. 72, 73, 74",
+      "caption": "Secondo la tradizione, la guerra inizia a causa del rapimento di Elena. Agamennone chiama a raccolta i principi achei.",
+      "captionSource": "p. 72"
     },
     {
       "id": "peste",
@@ -447,7 +457,9 @@
         "pos": [49, 43, 73, 58],
         "source": "p. 74"
       },
-      "source": "p. 74"
+      "source": "p. 74",
+      "caption": "Apollo diffonde la peste nel campo acheo.",
+      "captionSource": "p. 74"
     },
     {
       "id": "ira",
@@ -471,7 +483,9 @@
         "achille": [24, 71, 27, 72],
         "patroclo": [38, 72, 53, 72]
       },
-      "source": "pp. 72, 74"
+      "source": "pp. 72, 74",
+      "caption": "Agamennone pretende Briseide. Achille si adira e si ritira.",
+      "captionSource": "p. 74"
     },
     {
       "id": "zeus",
@@ -491,7 +505,9 @@
         "achille": [24, 71, 27, 72],
         "troiani": [80, 43, 69, 21]
       },
-      "source": "p. 74"
+      "source": "p. 74",
+      "caption": "Zeus promette a Teti di favorire i Troiani in battaglia.",
+      "captionSource": "p. 74"
     },
     {
       "id": "doni",
@@ -519,7 +535,9 @@
         "pos": [29, 89, 48, 85],
         "source": "p. 74"
       },
-      "source": "p. 74"
+      "source": "p. 74",
+      "caption": "Agamennone chiede ad Achille di tornare. Achille rifiuta.",
+      "captionSource": "p. 74"
     },
     {
       "id": "patroclo",
@@ -543,7 +561,9 @@
         "achille": [24, 71, 26, 76]
       },
       "dead": ["patroclo"],
-      "source": "pp. 74, 75"
+      "source": "pp. 74, 75",
+      "caption": "Patroclo chiede le armi di Achille. Ettore uccide Patroclo.",
+      "captionSource": "pp. 74, 75"
     },
     {
       "id": "duello",
@@ -568,7 +588,9 @@
         "efesto": [52, 27, 69, 65]
       },
       "dead": ["ettore"],
-      "source": "p. 75"
+      "source": "p. 75",
+      "caption": "Achille torna a combattere e uccide Ettore.",
+      "captionSource": "p. 75"
     },
     {
       "id": "riscatto",
@@ -590,7 +612,9 @@
         "priamo": [38, 68, 53, 70],
         "achei": [30, 31, 29, 46]
       },
-      "source": "p. 75"
+      "source": "p. 75",
+      "caption": "Priamo va al campo acheo. Achille restituisce il corpo di Ettore.",
+      "captionSource": "p. 75"
     },
     {
       "id": "funerali",
@@ -612,7 +636,9 @@
         "pos": [53, 51, 50, 53],
         "source": "pp. 72, 75"
       },
-      "source": "pp. 72, 75"
+      "source": "pp. 72, 75",
+      "caption": "Il giorno 51 Ettore viene cremato. Il poema si chiude con i funerali di Ettore.",
+      "captionSource": "pp. 72, 75"
     },
     {
       "id": "fine",
@@ -635,7 +661,9 @@
         "pos": [53, 51, 50, 53],
         "source": "p. 72"
       },
-      "source": "p. 72"
+      "source": "p. 72",
+      "caption": "L'Iliade si conclude con i funerali di Ettore. Non narra la fine della guerra.",
+      "captionSource": "p. 72"
     }
   ],
   "whyLinks": [

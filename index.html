@@ -146,7 +146,18 @@
           <small id="mapname">Atlante · dal libro di testo, pp. 72–75</small>
         </h1>
       </div>
-      <button type="button" class="btn" id="btnPers">Personaggi</button>
+      <div class="tools">
+        <button
+          type="button"
+          class="btn iconbtn"
+          id="btnHelp"
+          aria-label="Come si usa"
+          title="Come si usa"
+        >
+          ?
+        </button>
+        <button type="button" class="btn" id="btnPers">Personaggi</button>
+      </div>
     </header>
 
     <div class="legend" aria-label="Legenda">
@@ -162,6 +173,11 @@
       >
     </div>
 
+    <aside id="caption" class="caption" aria-live="polite" aria-atomic="true" hidden>
+      <p class="kicker">Cosa vedi</p>
+      <p id="captionText"></p>
+      <span class="pg" id="captionPage"></span>
+    </aside>
     <aside id="why" class="why" aria-label="Collegamento tra gli eventi" hidden></aside>
     <section
       id="sheet"
@@ -214,6 +230,7 @@
         <div class="boundary" id="boundary"></div>
         <div id="marks"></div>
         <div class="thumb" id="thumb" aria-hidden="true"></div>
+        <div class="sliderhint" id="sliderHint" hidden>Trascina →</div>
         <input
           type="range"
           id="slider"
@@ -232,6 +249,22 @@
         su e Pagina giù: tappa successiva e precedente.
       </p>
     </nav>
+    <div class="overlay" id="welcome" hidden>
+      <div
+        class="dialog welcome"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="welcomeTitle"
+        id="welcomeDlg"
+        tabindex="-1"
+      >
+        <h2 id="welcomeTitle">Come si usa</h2>
+        <p>Questa è la mappa dell'Iliade, come la racconta il tuo libro.</p>
+        <p>Trascina il cerchio in basso per andare avanti nei giorni.</p>
+        <p>Tocca un personaggio per sapere chi è.</p>
+        <button type="button" class="btn primary" id="btnStart">Inizia</button>
+      </div>
+    </div>
     <div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
     <script type="module" src="./js/app.js"></script>
   </body>

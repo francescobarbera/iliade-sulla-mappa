@@ -57,6 +57,25 @@ if (!html.includes('name="robots"') || !html.includes("noindex")) {
 if (!html.includes('type="range"') || !html.includes('id="slider"')) {
   errors.push("manca lo slider input[type=range]");
 }
+if (!html.includes('id="btnHelp"') || !html.includes('aria-label="Come si usa"')) {
+  errors.push("manca il pulsante Come si usa");
+}
+if (!html.includes('id="welcomeDlg"') || !html.includes('id="btnStart"')) {
+  errors.push("manca la scheda di benvenuto");
+}
+if (!html.includes('id="caption"') || !html.includes("Cosa vedi")) {
+  errors.push("manca la didascalia Cosa vedi");
+}
+if (!html.includes('id="sliderHint"') || !html.includes("Trascina")) {
+  errors.push("manca il suggerimento del cursore");
+}
+if (
+  !html.includes("Questa è la mappa dell'Iliade, come la racconta il tuo libro.") ||
+  !html.includes("Trascina il cerchio in basso per andare avanti nei giorni.") ||
+  !html.includes("Tocca un personaggio per sapere chi è.")
+) {
+  errors.push("testo di benvenuto incompleto");
+}
 if (/<script(?![^>]*\bsrc=)/i.test(html)) errors.push("script inline in index.html");
 if (/fonts\.googleapis|fonts\.gstatic|google-analytics|googletagmanager/i.test(html)) {
   errors.push("riferimento di rete di terze parti in index.html");

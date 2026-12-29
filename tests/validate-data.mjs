@@ -54,6 +54,19 @@ for (const stage of data.stages || []) {
   if (!stage.title || !Array.isArray(stage.lines) || !stage.lines.length) {
     errors.push(`tappa ${stage.id}: titolo o testo mancanti`);
   }
+  if (typeof stage.caption !== "string" || !stage.caption.trim()) {
+    errors.push(`tappa ${stage.id}: caption mancante`);
+  }
+  if (typeof stage.captionSource !== "string" || !stage.captionSource.trim()) {
+    errors.push(`tappa ${stage.id}: captionSource mancante`);
+  }
+  needSource({ source: stage.captionSource }, `didascalia ${stage.id}`);
+  if (
+    typeof stage.caption === "string" &&
+    stage.caption.trim().split(/[.!?]/).filter(Boolean).length > 2
+  ) {
+    errors.push(`tappa ${stage.id}: caption troppo lunga`);
+  }
   if (typeof stage.t !== "number" || (stage.map !== 1 && stage.map !== 2)) {
     errors.push(`tappa ${stage.id}: tempo o mappa non validi`);
   }
