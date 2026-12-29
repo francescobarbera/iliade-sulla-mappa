@@ -223,15 +223,16 @@ try {
   const box = await wrap.boundingBox();
   await page.mouse.move(box.x + box.width * 0.55, box.y + 22);
   await page.mouse.down();
+  const afterDown = await page.$eval("#slider", (node) => Number(node.value));
   await page.mouse.move(box.x + box.width * 0.72, box.y + 22, { steps: 12 });
+  const afterMove = await page.$eval("#slider", (node) => Number(node.value));
   await page.mouse.up();
+  if (!(afterMove > afterDown + 5)) {
+    failures.push(`trascinamento senza avanzamento: ${afterDown} -> ${afterMove}`);
+  }
   const dragged = await page.$eval("#day", (node) => node.textContent);
   if (!/Giorno/.test(dragged))
     failures.push(`trascinamento slider fallito: ${dragged}`);
-  const draggedDay = Number((dragged.match(/Giorno (\d+)/) || [])[1]);
-  if (!(draggedDay >= 21)) {
-    failures.push(`trascinamento non avanza: ${dragged}`);
-  }
 
   await page.goto(`${origin}/?day=31&why=1`, { waitUntil: "networkidle0" });
   await page.waitForSelector("#why:not([hidden])");
@@ -267,6 +268,21 @@ try {
   await page.waitForSelector("#sheet.ask");
   await page.click('[data-action="continue"]');
   await page.waitForFunction(() => document.querySelector("#sheet")?.hidden);
+
+  await page.goto(`${origin}/?day=0`, { waitUntil: "networkidle0" });
+  const dayZero = await page.evaluate(() => ({
+    search: location.search,
+    subtitle: document.querySelector("#subtitle")?.textContent,
+  }));
+  if (!dayZero.search.includes("day=0") || !dayZero.subtitle.includes("spedizione")) {
+    failures.push(`day=0 non resta sulla spedizione: ${JSON.stringify(dayZero)}`);
+  }
+
+  await page.goto(`${origin}/?details=1`, { waitUntil: "networkidle0" });
+  const detailsUrlFocus = await page.evaluate(
+    () => document.activeElement?.id === "sheet",
+  );
+  if (!detailsUrlFocus) failures.push("focus non passa ai dettagli aperti da URL");
 
   await page.goto(`${origin}/?day=18`, { waitUntil: "networkidle0" });
   await page.click("#btnDetails");

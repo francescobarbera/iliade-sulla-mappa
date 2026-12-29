@@ -774,9 +774,14 @@ function renderSheet() {
   );
 }
 
+function serializeDay(t) {
+  const rounded = Math.round(t * 100) / 100;
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+}
+
 function syncUrl() {
   const params = new URLSearchParams();
-  if (state.t >= 1 && state.t <= 51) params.set("day", String(Math.round(state.t)));
+  params.set("day", serializeDay(state.t));
   if (state.forcedWhy || (!$("#why").hidden && activeWhy())) params.set("why", "1");
   if (state.ask) params.set("ask", state.ask.id);
   if (state.revealed && state.ask) params.set("reveal", "1");
@@ -1088,8 +1093,8 @@ function onKey(event) {
     } else if (!event.shiftKey && document.activeElement === last) {
       first.focus();
       event.preventDefault();
-    } else if (!sheet.contains(document.activeElement)) {
-      first.focus();
+    } else if (!nodes.includes(document.activeElement)) {
+      (event.shiftKey ? last : first).focus();
       event.preventDefault();
     }
   }
@@ -1233,10 +1238,7 @@ async function init() {
   const params = new URLSearchParams(location.search);
   if (params.has("day")) {
     const n = Number(params.get("day"));
-    if (Number.isFinite(n)) {
-      if (n >= 1 && n <= 51) state.t = n;
-      else if (n === 0) state.t = 0;
-    }
+    if (Number.isFinite(n)) state.t = clamp(n, -4, 52);
   }
   if (params.has("stage")) {
     const raw = params.get("stage");
@@ -1281,6 +1283,7 @@ async function init() {
     renderSheet();
   }
   render();
+  if (state.panel && !question) $("#sheet").focus({ preventScroll: true });
   if (document.fonts) document.fonts.ready.then(() => render());
 }
 

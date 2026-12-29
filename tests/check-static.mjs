@@ -35,17 +35,19 @@ for (const file of files) {
 }
 
 const html = readFileSync(join(root, "index.html"), "utf8");
-if (!html.includes('http-equiv="Content-Security-Policy"')) {
+const cspMatch = html.match(
+  /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i,
+);
+if (!cspMatch) {
   errors.push("manca il meta CSP");
 }
-if (
-  !html.includes(
-    "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
-  )
-) {
+const csp = cspMatch ? cspMatch[1] : "";
+const expectedCsp =
+  "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+if (csp !== expectedCsp) {
   errors.push("CSP meno stretta della v1");
 }
-if (html.includes("unsafe-inline") || html.includes("unsafe-eval")) {
+if (csp.includes("unsafe-inline") || csp.includes("unsafe-eval")) {
   errors.push("CSP contiene unsafe-inline o unsafe-eval");
 }
 if (!html.includes('name="referrer"')) errors.push("manca la referrer policy");
