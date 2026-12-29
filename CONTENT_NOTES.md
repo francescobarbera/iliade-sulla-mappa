@@ -78,6 +78,66 @@ Non ci sono collegamenti causali con la promessa di Zeus, né tra la tregua e i 
    - Risposta: Di fronte a Priamo, che bacia la mano di chi gli ha ucciso il figlio, l'ira di Achille si placa e Achille restituisce il corpo di Ettore.
    - «Di fronte al vecchio re, che giunge al punto di baciare la mano di chi gli ha ucciso il figlio, l'ira di Achille si placa e l'eroe acheo restituisce il corpo di Ettore.»
 
+## Didascalie «Cosa vedi»
+
+Ogni tappa ha una didascalia breve, visibile sulla mappa. Il testo riprende solo fatti già presenti nelle pp. 72–75.
+
+1. **Il banchetto nuziale** — p. 73
+   - «Si tiene il banchetto per il matrimonio di Teti e Peleo.»
+   - Citazione: il libro racconta il banchetto per il matrimonio di Teti e Peleo.
+
+2. **Eris lancia la mela d'oro** — p. 73
+   - «Eris lancia una mela d'oro. Sulla mela è scritto «Alla più bella».»
+   - «Eris [...] lanciò una mela d'oro con su scritto “Alla più bella”.»
+
+3. **Il giudizio di Paride** — p. 73
+   - «Zeus sceglie Paride. Paride dà la mela ad Afrodite.»
+   - Zeus sceglie Paride per decidere. «Paride diede la mela ad Afrodite [...].»
+
+4. **Paride a Sparta** — p. 73
+   - «Paride rapisce Elena e la conduce a Troia.»
+   - Durante un viaggio a Sparta, Paride rapisce Elena e la conduce a Troia come sua sposa.
+
+5. **La spedizione achea contro Troia** — p. 72
+   - «Secondo la tradizione, la guerra inizia a causa del rapimento di Elena. Agamennone chiama a raccolta i principi achei.»
+   - «Secondo la tradizione, la guerra era iniziata a causa del rapimento di Elena [...] da parte del troiano Paride [...].» Agamennone chiama a raccolta tutti i principi achei per organizzare una spedizione contro Troia.
+
+6. **La peste nel campo acheo** — p. 74
+   - «Apollo diffonde la peste nel campo acheo.»
+   - «Il campo acheo è devastato da una pestilenza, provocata dall'ira del dio Apollo contro il re Agamennone [...].»
+
+7. **L'ira di Achille** — p. 74
+   - «Agamennone pretende Briseide. Achille si adira e si ritira.»
+   - «Agamennone accetta ma pretende, in cambio di Criseide, la schiava di Achille, Briseide. La pretesa di Agamennone scatena l'ira dell'eroe Achille, il quale si rifiuta [...] di continuare a combattere [...].»
+
+8. **La promessa di Zeus** — p. 74
+   - «Zeus promette a Teti di favorire i Troiani in battaglia.»
+   - Zeus promette a Teti, madre di Achille, di favorire i Troiani in battaglia.
+
+9. **Achille rifiuta di tornare** — p. 74
+   - «Agamennone chiede ad Achille di tornare. Achille rifiuta.»
+   - Al giorno 21 Agamennone chiede ad Achille di tornare in battaglia; Achille rifiuta.
+
+10. **La morte di Patroclo** — pp. 74, 75
+    - «Patroclo chiede le armi di Achille. Ettore uccide Patroclo.»
+    - «Patroclo, preoccupato per la difficile situazione degli Achei, chiede ad Achille di poter indossare le sue armi e di scendere in campo [...].» Ettore uccide Patroclo.
+
+11. **Achille torna in campo** — p. 75
+    - «Achille torna a combattere e uccide Ettore.»
+    - Achille decide di tornare a combattere. Achille uccide Ettore in duello.
+
+12. **Priamo riscatta il corpo di Ettore** — p. 75
+    - «Priamo va al campo acheo. Achille restituisce il corpo di Ettore.»
+    - Gli dèi spingono Priamo a recarsi al campo acheo. Achille restituisce il corpo di Ettore.
+
+13. **I funerali di Ettore** — pp. 72, 75
+    - «Il giorno 51 Ettore viene cremato. Il poema si chiude con i funerali di Ettore.»
+    - Giorno 51: Ettore viene cremato. Il poema si conclude con i funerali di Ettore.
+
+14. **La fine del poema** — p. 72
+    - «L'Iliade si conclude con i funerali di Ettore. Non narra la fine della guerra.»
+    - L'Iliade si conclude con i funerali di Ettore. Non narra la fine della guerra.
+
 ## Tappe
 
 - **Antefatto — Il banchetto nuziale** (p. 73): Si tiene il banchetto per il matrimonio di Teti e Peleo.

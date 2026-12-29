@@ -15,7 +15,11 @@ const state = {
   whyDismissed: false,
   forcedWhy: null,
   trigger: null,
+  welcome: false,
 };
+
+const STORE_WELCOME = "iliade-welcome";
+const STORE_HINT = "iliade-slider-hint";
 
 let data = null;
 let characters = new Map();
@@ -131,6 +135,46 @@ function pageBadge(source) {
   return el("span", { className: "pg", text: pageLabel(source) });
 }
 
+function readStore(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage may be unavailable */
+  }
+}
+
+function hintDone() {
+  return readStore(STORE_HINT) === "done";
+}
+
+function dismissHint() {
+  if (hintDone()) return;
+  writeStore(STORE_HINT, "done");
+  const hint = $("#sliderHint");
+  if (hint) hint.hidden = true;
+}
+
+function anteBox() {
+  return {
+    x: frame.x + frame.w * (desk ? 0.33 : 0.12),
+    y: frame.y + frame.h * (desk ? 0.12 : 0.1),
+    w: frame.w * (desk ? 0.34 : 0.78),
+    h: frame.h * (desk ? 0.62 : 0.64),
+  };
+}
+
+function anteVisible(t = displayTime()) {
+  return stages()[idxAt(t)].map === 1 && t < -1;
+}
+
 function closeButton(label) {
   const button = el("button", {
     type: "button",
@@ -174,7 +218,12 @@ function measure() {
   const th = timeline.getBoundingClientRect().height;
   document.documentElement.style.setProperty("--th", `${th}px`);
   const bottom = desk ? H - th - 20 : H - th;
-  const top = desk ? 88 : 98;
+  let top = desk ? 88 : 98;
+  const caption = $("#caption");
+  if (caption && !caption.hidden && !caption.classList.contains("inframe")) {
+    const box = caption.getBoundingClientRect();
+    if (box.height > 2) top = Math.max(top, box.bottom + 8);
+  }
   let right = W;
   let low = bottom;
   const sheet = $("#sheet");
@@ -206,11 +255,13 @@ function renderPlaces(map, t) {
     node.style.left = `${f1(x)}px`;
     node.style.top = `${f1(y)}px`;
     if (map === 1 && t < -1) {
-      const left = frame.x + frame.w * (desk ? 0.36 : 0.08);
-      const right = frame.x + frame.w * (desk ? 0.72 : 0.92);
-      const top = frame.y + frame.h * 0.1;
-      const bottom = frame.y + frame.h * 0.86;
-      if (x > left - 35 && x < right + 35 && y > top - 15 && y < bottom + 15) {
+      const box = anteBox();
+      if (
+        x > box.x - 35 &&
+        x < box.x + box.w + 35 &&
+        y > box.y - 15 &&
+        y < box.y + box.h + 15
+      ) {
         node.style.visibility = "hidden";
       }
     }
@@ -252,6 +303,11 @@ function arrangeLabels() {
     const box = node.getBoundingClientRect();
     occupied.push({ l: box.left, r: box.right, t: box.top, b: box.bottom });
   });
+  const caption = $("#caption");
+  if (caption && !caption.hidden) {
+    const box = caption.getBoundingClientRect();
+    occupied.push({ l: box.left, r: box.right, t: box.top, b: box.bottom });
+  }
   for (const item of items) {
     const { x, y, w, h } = item;
     const candidates = [
@@ -268,7 +324,10 @@ function arrangeLabels() {
       for (const face of faces) {
         if (face.node !== item.node) score += overlapArea(box, face) * 2;
       }
-      for (const other of occupied) score += overlapArea(box, other) * 1.5;
+      for (const other of occupied) {
+        const area = overlapArea(box, other);
+        score += area > 0 ? 4000 + area : 0;
+      }
       if (l < 3 || l + w > W - 3 || t < 3 || t + h > frame.y + frame.h + 2) {
         score += 2000;
       }
@@ -357,6 +416,7 @@ function renderMap() {
     a.map === 1 ? "Mappa dell'antefatto" : "Mappa di Troia e del campo acheo",
   );
   renderPlaces(a.map, t);
+  placeCaption();
 
   const items = {};
   const ids = new Set([
@@ -420,12 +480,13 @@ function renderMap() {
 
   if (a.map === 1 && t < -1) {
     const opacity = t <= -2 ? 1 : clamp(-1 - t, 0, 1);
+    const box = anteBox();
     routes.unshift({
       kind: "frame",
-      x: f1(frame.x + frame.w * (desk ? 0.36 : 0.08)),
-      y: f1(frame.y + frame.h * 0.1),
-      w: f1(frame.w * (desk ? 0.36 : 0.84)),
-      h: f1(frame.h * 0.76),
+      x: f1(box.x),
+      y: f1(box.y),
+      w: f1(box.w),
+      h: f1(box.h),
       opacity,
     });
   }
@@ -792,6 +853,64 @@ function syncUrl() {
   }
 }
 
+function syncCaption() {
+  const cap = $("#caption");
+  const stage = stages()[idxAt(displayTime())];
+  const text = stage.caption || "";
+  $("#captionText").textContent = text;
+  $("#captionPage").textContent = pageLabel(stage.captionSource);
+  cap.hidden = !text;
+  const inframe = anteVisible();
+  cap.classList.toggle("inframe", inframe);
+  if (!inframe) {
+    cap.style.left = "";
+    cap.style.top = "";
+    cap.style.width = "";
+  }
+}
+
+function placeCaption() {
+  const cap = $("#caption");
+  if (cap.hidden || !cap.classList.contains("inframe")) return;
+  const box = anteBox();
+  cap.style.left = `${f1(box.x + 10)}px`;
+  cap.style.top = `${f1(box.y + 34)}px`;
+  cap.style.width = `${f1(Math.max(120, box.w - 20))}px`;
+}
+
+function renderHint() {
+  const hint = $("#sliderHint");
+  if (!hint) return;
+  if (hintDone()) {
+    hint.hidden = true;
+    return;
+  }
+  hint.hidden = false;
+  const thumb = $("#thumb").getBoundingClientRect();
+  const wrap = $("#sliderWrap").getBoundingClientRect();
+  const hintW = hint.offsetWidth || 92;
+  let left = thumb.right - wrap.left + 6;
+  if (left + hintW > wrap.width - 2) {
+    left = thumb.left - wrap.left - hintW - 6;
+  }
+  hint.style.left = `${f1(Math.max(0, left))}px`;
+}
+
+function openWelcome() {
+  state.welcome = true;
+  const overlay = $("#welcome");
+  overlay.hidden = false;
+  $("#welcomeDlg").focus({ preventScroll: true });
+}
+
+function closeWelcome() {
+  if (!state.welcome) return;
+  state.welcome = false;
+  writeStore(STORE_WELCOME, "closed");
+  $("#welcome").hidden = true;
+  $("#btnHelp").focus({ preventScroll: true });
+}
+
 function render() {
   const i = currentIndex();
   const stage = stages()[i];
@@ -823,11 +942,13 @@ function render() {
   $("#next").disabled = state.t >= stages()[stages().length - 1].t;
   if (state.panel === "details" && lastPanelStage !== i) renderSheet();
   lastPanelStage = i;
+  syncCaption();
   renderWhy();
   $("#mapname").textContent = `${
     stages()[idxAt(displayTime())].map === 1 ? "Antefatto" : "Troia · 51 giorni"
   } · libro di testo, pp. 72–75`;
   renderMap();
+  renderHint();
   syncUrl();
 }
 
@@ -835,8 +956,10 @@ function announce() {
   window.clearTimeout(announceTimer);
   announceTimer = window.setTimeout(() => {
     const link = !$("#why").hidden ? activeWhy() : null;
+    const stage = stages()[idxAt(displayTime())];
     $("#live").textContent =
       valueText() +
+      (stage.caption ? `. Cosa vedi. ${stage.caption}` : "") +
       (link ? `. ${link.cause}, quindi ${link.effect}, ${pageLabel(link.source)}` : "");
   }, 250);
 }
@@ -905,6 +1028,7 @@ function animateVisual(from, animate) {
     const u = clamp((now - start) / dur, 0, 1);
     const eased = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
     state.visual = lerp(from, target, eased);
+    syncCaption();
     renderMap();
     if (u < 1) raf = window.requestAnimationFrame(tick);
     else {
@@ -918,6 +1042,7 @@ function animateVisual(from, animate) {
 }
 
 function moveUser(target, animate = false) {
+  dismissHint();
   target = clamp(target, -4, 52);
   if (pending()) {
     if (target >= state.t) {
@@ -1072,6 +1197,30 @@ function focusables(root) {
 
 function onKey(event) {
   const sheet = $("#sheet");
+  if (state.welcome) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeWelcome();
+      return;
+    }
+    if (event.key === "Tab") {
+      const nodes = focusables($("#welcomeDlg"));
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        last.focus();
+        event.preventDefault();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        first.focus();
+        event.preventDefault();
+      } else if (!nodes.includes(document.activeElement)) {
+        (event.shiftKey ? last : first).focus();
+        event.preventDefault();
+      }
+    }
+    return;
+  }
   if (event.key === "Escape" && state.panel) {
     event.preventDefault();
     if (state.panel === "ask") {
@@ -1223,6 +1372,14 @@ async function init() {
     if (state.panel === "pers") closePanel();
     else openPanel("pers", event.currentTarget);
   });
+  $("#btnHelp").addEventListener("click", () => {
+    if (pending()) {
+      $("#sheet").focus({ preventScroll: true });
+      return;
+    }
+    openWelcome();
+  });
+  $("#btnStart").addEventListener("click", () => closeWelcome());
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", () => {
@@ -1283,7 +1440,8 @@ async function init() {
     renderSheet();
   }
   render();
-  if (state.panel && !question) $("#sheet").focus({ preventScroll: true });
+  if (readStore(STORE_WELCOME) !== "closed") openWelcome();
+  else if (state.panel && !question) $("#sheet").focus({ preventScroll: true });
   if (document.fonts) document.fonts.ready.then(() => render());
 }
 

@@ -27,6 +27,7 @@ export default [
         Map: "readonly",
         Set: "readonly",
         getComputedStyle: "readonly",
+        localStorage: "readonly",
       },
     },
     rules: {
