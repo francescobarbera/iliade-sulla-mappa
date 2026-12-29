@@ -6,12 +6,15 @@ Atlante interattivo per studiare l'Iliade. I contenuti sono basati sulle **pp. 7
 
 ## Cosa fa
 
-- Mostra l'antefatto sulla mappa dell'Egeo e i giorni della guerra sulla mappa di Troia.
-- Permette di avanzare e tornare indietro tra le tappe.
-- Apre schede dei personaggi, l'elenco e le relazioni.
-- Ha una modalità ripasso con domande lampo.
+- Mostra l'antefatto e i 51 giorni su una mappa a schermo intero.
+- Lascia scorrere la linea del tempo: le pedine si spostano da una tappa all'altra.
+- Spiega i collegamenti «Perché succede», nella forma «X, quindi Y», con la pagina.
+- Ferma il racconto su quattro domande «Fermati e rifletti», poi mostra cosa dice il libro.
+- Apre i dettagli della tappa e le schede dei personaggi.
 
 Ogni voce dei dati indica la pagina di provenienza. I fatti e le scelte di contenuto sono in [CONTENT_NOTES.md](CONTENT_NOTES.md).
+
+L'indirizzo può indicare lo stato: `?day=N&why=1&ask=ID`.
 
 ## Come aprirlo
 
@@ -32,6 +35,7 @@ npm ci
 npm run lint
 npm test
 npm run smoke
+npm run build
 ```
 
 Lo smoke test usa Chrome o Chromium già installato.

@@ -8,6 +8,7 @@
     "format": "prettier --write .",
     "test": "node tests/validate-data.mjs && node tests/check-static.mjs",
     "smoke": "node tests/smoke.mjs",
+    "build": "node tests/build-site.mjs",
     "start": "python3 -m http.server 4173"
   },
   "devDependencies": {
