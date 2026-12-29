@@ -32,6 +32,16 @@ jobs:
           mkdir -p _site
           cp index.html CNAME .nojekyll favicon.svg _site/
           cp -R css js data fonts _site/
+      - name: Version asset URLs (cache busting)
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i -E "s#(href|src)=\"(\./(css|js)/[a-z0-9-]+\.(css|js))\"#\1=\"\2?v=${v}\"#g" _site/index.html
+          sed -i -E "s#from \"(\./[a-z0-9-]+\.js)\"#from \"\1?v=${v}\"#g" _site/js/*.js
+          sed -i -E "s#fetch\(\"\./data/iliade\.json\"\)#fetch(\"./data/iliade.json?v=${v}\")#" _site/js/app.js
+          grep -c "?v=${v}" _site/index.html _site/js/*.js
+          grep -q "app.css?v=${v}" _site/index.html
+          grep -q "app.js?v=${v}" _site/index.html
+          grep -q "iliade.json?v=${v}" _site/js/app.js
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload artifact
