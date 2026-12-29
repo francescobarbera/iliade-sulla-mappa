@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "L'Iliade sulla mappa",
-    "subtitle": "Atlante di studio · dalla mappa dell'Egeo a Troia",
+    "subtitle": "Atlante · dal libro di testo, pp. 72–75",
     "sourceNote": "Basato sulle pp. 72–75 del libro di testo",
     "source": "pp. 72–75"
   },
@@ -36,7 +36,6 @@
       "id": "achille",
       "name": "Achille",
       "faction": "achei",
-      "initials": "Ac",
       "bio": "Achille è l'eroe più forte tra gli Achei. Teti è sua madre. Patroclo è il suo più grande amico.",
       "source": "pp. 72, 74, 75"
     },
@@ -44,7 +43,6 @@
       "id": "patroclo",
       "name": "Patroclo",
       "faction": "achei",
-      "initials": "Pa",
       "bio": "Patroclo è il più grande amico di Achille. Viene ucciso da Ettore.",
       "source": "pp. 72, 74, 75"
     },
@@ -52,25 +50,20 @@
       "id": "agamennone",
       "name": "Agamennone",
       "faction": "achei",
-      "initials": "Ag",
-      "city": "Micene",
-      "bio": "Agamennone è re di Micene e fratello di Menelao. Chiama a raccolta i principi achei per la spedizione contro Troia.",
+      "bio": "Agamennone è re di Micene, fratello di Menelao e capo dell'esercito acheo. Chiama a raccolta i principi achei per la spedizione contro Troia.",
       "source": "pp. 72, 74"
     },
     {
       "id": "menelao",
       "name": "Menelao",
       "faction": "achei",
-      "initials": "Me",
-      "city": "Sparta",
-      "bio": "Menelao è re di Sparta, sposo di Elena e fratello di Agamennone.",
+      "bio": "Menelao è re di Sparta, marito di Elena e fratello di Agamennone.",
       "source": "pp. 72, 73"
     },
     {
       "id": "odisseo",
       "name": "Odisseo",
       "faction": "achei",
-      "initials": "Od",
       "bio": "Odisseo è un guerriero acheo. Il libro lo nomina insieme a Diomede e Aiace.",
       "source": "p. 74"
     },
@@ -78,7 +71,6 @@
       "id": "diomede",
       "name": "Diomede",
       "faction": "achei",
-      "initials": "Di",
       "bio": "Diomede è un guerriero acheo. Il libro lo nomina insieme a Odisseo e Aiace.",
       "source": "p. 74"
     },
@@ -86,34 +78,29 @@
       "id": "aiace",
       "name": "Aiace",
       "faction": "achei",
-      "initials": "Ai",
       "bio": "Aiace è un guerriero acheo. Il libro lo nomina insieme a Odisseo e Diomede.",
       "source": "p. 74"
     },
     {
       "id": "elena",
       "name": "Elena",
-      "faction": "achei",
-      "initials": "El",
+      "faction": "neutro",
       "female": true,
-      "city": "Sparta",
-      "bio": "Elena è la moglie di Menelao, re di Sparta. Paride la rapisce e la conduce a Troia.",
+      "bio": "Elena è la moglie di Menelao, re di Sparta. Paride la rapisce e la conduce a Troia come sua sposa.",
       "source": "pp. 72, 73"
     },
     {
       "id": "briseide",
       "name": "Briseide",
       "faction": "neutro",
-      "initials": "Br",
       "female": true,
-      "bio": "Briseide è la schiava di Achille. Agamennone la prende in cambio di Criseide.",
+      "bio": "Briseide è la schiava di Achille. Agamennone la pretende in cambio di Criseide.",
       "source": "p. 74"
     },
     {
       "id": "criseide",
       "name": "Criseide",
       "faction": "neutro",
-      "initials": "Ce",
       "female": true,
       "bio": "Criseide è la figlia di Crise, assegnata ad Agamennone come schiava.",
       "source": "p. 74"
@@ -122,43 +109,35 @@
       "id": "crise",
       "name": "Crise",
       "faction": "neutro",
-      "initials": "Cr",
-      "bio": "Crise è il sacerdote di Apollo. Agamennone lo offende. Criseide è sua figlia.",
+      "bio": "Crise è il sacerdote di Apollo e padre di Criseide. Agamennone lo offende.",
       "source": "p. 74"
     },
     {
       "id": "calcante",
       "name": "Calcante",
-      "faction": "achei",
-      "initials": "Ca",
-      "bio": "Calcante è l'indovino. Annuncia che solo la restituzione di Criseide potrà placare Apollo.",
+      "faction": "neutro",
+      "bio": "Calcante è l'indovino. Annuncia che solo la restituzione di Criseide al padre potrà placare Apollo.",
       "source": "p. 74"
     },
     {
       "id": "priamo",
       "name": "Priamo",
       "faction": "troiani",
-      "initials": "Pr",
-      "city": "Troia / Ilio",
-      "bio": "Priamo è re di Troia e padre di Ettore e Paride. Riscatterà il corpo di Ettore.",
+      "bio": "Priamo è re di Troia, padre di Paride e di Ettore. Al giorno 43 si reca al campo acheo e riscatta il corpo di Ettore.",
       "source": "pp. 72, 75"
     },
     {
       "id": "ecuba",
       "name": "Ecuba",
       "faction": "troiani",
-      "initials": "Ec",
       "female": true,
-      "city": "Troia / Ilio",
-      "bio": "Ecuba è la regina. Insieme al re Priamo è genitore di Ettore.",
+      "bio": "Ecuba è la regina e, insieme a Priamo, genitore di Ettore.",
       "source": "p. 75"
     },
     {
       "id": "ettore",
       "name": "Ettore",
       "faction": "troiani",
-      "initials": "Et",
-      "city": "Troia / Ilio",
       "bio": "Ettore è figlio di Priamo e fratello di Paride. È il più valoroso eroe troiano. Uccide Patroclo.",
       "source": "pp. 72, 74, 75"
     },
@@ -166,8 +145,6 @@
       "id": "paride",
       "name": "Paride",
       "faction": "troiani",
-      "initials": "Pd",
-      "city": "Troia / Ilio",
       "bio": "Paride è figlio di Priamo e fratello di Ettore. Giudica Era, Atena e Afrodite, poi rapisce Elena.",
       "source": "pp. 72, 73"
     },
@@ -175,40 +152,35 @@
       "id": "teti",
       "name": "Teti",
       "faction": "dei",
-      "initials": "Te",
       "female": true,
-      "bio": "Teti sposa Peleo. È la madre di Achille. Zeus le promette di favorire i Troiani.",
+      "bio": "Teti è la madre di Achille. Il libro racconta il banchetto per il matrimonio di Teti e Peleo. Zeus le promette di favorire i Troiani.",
       "source": "pp. 73, 74"
     },
     {
       "id": "peleo",
       "name": "Peleo",
       "faction": "neutro",
-      "initials": "Pe",
-      "bio": "Peleo sposa Teti. Il libro racconta il loro matrimonio nell'antefatto.",
+      "bio": "Il libro racconta il banchetto per il matrimonio di Teti e Peleo.",
       "source": "p. 73"
     },
     {
       "id": "zeus",
       "name": "Zeus",
       "faction": "dei",
-      "initials": "Ze",
-      "bio": "Zeus è il padre degli dèi. Decide che sarà Paride a scegliere tra le tre dee. Promette a Teti di favorire i Troiani.",
+      "bio": "Zeus è il padre degli dèi. Sceglie Paride per decidere la contesa tra le dee. Promette a Teti di favorire i Troiani in battaglia.",
       "source": "pp. 73, 74"
     },
     {
       "id": "apollo",
       "name": "Apollo",
       "faction": "dei",
-      "initials": "Ap",
-      "bio": "Apollo manda la pestilenza sul campo acheo, perché Agamennone ha offeso il suo sacerdote Crise.",
+      "bio": "Apollo provoca una pestilenza nel campo acheo, perché Agamennone ha offeso il suo sacerdote Crise.",
       "source": "p. 74"
     },
     {
       "id": "era",
       "name": "Era",
       "faction": "dei",
-      "initials": "Er",
       "female": true,
       "bio": "Era è una delle tre dee del giudizio. Promette a Paride di farlo diventare il più potente e il più ricco.",
       "source": "p. 73"
@@ -217,7 +189,6 @@
       "id": "atena",
       "name": "Atena",
       "faction": "dei",
-      "initials": "At",
       "female": true,
       "bio": "Atena è una delle tre dee del giudizio. Promette a Paride di farlo diventare il più saggio.",
       "source": "p. 73"
@@ -226,820 +197,575 @@
       "id": "afrodite",
       "name": "Afrodite",
       "faction": "dei",
-      "initials": "Af",
       "female": true,
-      "bio": "Afrodite è una delle tre dee del giudizio. Promette a Paride l'amore di Elena. Paride la sceglie.",
+      "bio": "Afrodite è una delle tre dee del giudizio. Promette a Paride l'amore della donna più bella, Elena. Paride le dà la mela.",
       "source": "p. 73"
     },
     {
       "id": "eris",
       "name": "Eris",
       "faction": "dei",
-      "initials": "Ei",
       "female": true,
-      "bio": "Eris è la dea della discordia. Non invitata alle nozze di Teti e Peleo, lancia la mela d'oro.",
+      "bio": "Eris è la dea della discordia. Arriva al banchetto nuziale, pur non essendo stata invitata, e lancia una mela d'oro con su scritto «Alla più bella».",
       "source": "p. 73"
     },
     {
       "id": "efesto",
       "name": "Efesto",
       "faction": "dei",
-      "initials": "Ef",
       "bio": "Efesto forgia le nuove armi di Achille.",
       "source": "p. 75"
-    }
-  ],
-  "relations": [
-    {
-      "a": "teti",
-      "b": "peleo",
-      "fromA": "sposi",
-      "fromB": "sposi",
-      "source": "p. 73"
     },
     {
-      "a": "teti",
-      "b": "achille",
-      "fromA": "madre",
-      "fromB": "figlio",
-      "source": "p. 74"
-    },
-    {
-      "a": "menelao",
-      "b": "elena",
-      "fromA": "sposi",
-      "fromB": "sposi",
+      "id": "achei",
+      "name": "Achei",
+      "faction": "achei",
+      "army": true,
+      "bio": "Gli Achei, cioè i Greci, combattono contro i Troiani.",
       "source": "p. 72"
     },
     {
-      "a": "paride",
-      "b": "elena",
-      "fromA": "rapisce",
-      "fromB": "rapita da",
+      "id": "mirmidoni",
+      "name": "Mirmidoni",
+      "faction": "achei",
+      "army": true,
+      "bio": "I Mirmidoni sono i guerrieri di Achille.",
+      "source": "p. 74"
+    },
+    {
+      "id": "troiani",
+      "name": "Troiani",
+      "faction": "troiani",
+      "army": true,
+      "bio": "I Troiani combattono contro gli Achei.",
       "source": "p. 72"
-    },
-    {
-      "a": "priamo",
-      "b": "ecuba",
-      "fromA": "genitori di Ettore",
-      "fromB": "genitori di Ettore",
-      "source": "p. 75"
-    },
-    {
-      "a": "priamo",
-      "b": "ettore",
-      "fromA": "padre",
-      "fromB": "figlio",
-      "source": "p. 72"
-    },
-    {
-      "a": "priamo",
-      "b": "paride",
-      "fromA": "padre",
-      "fromB": "figlio",
-      "source": "p. 72"
-    },
-    {
-      "a": "ecuba",
-      "b": "ettore",
-      "fromA": "madre",
-      "fromB": "figlio",
-      "source": "p. 75"
-    },
-    {
-      "a": "ettore",
-      "b": "paride",
-      "fromA": "fratelli",
-      "fromB": "fratelli",
-      "source": "p. 72"
-    },
-    {
-      "a": "agamennone",
-      "b": "menelao",
-      "fromA": "fratelli",
-      "fromB": "fratelli",
-      "source": "p. 72"
-    },
-    {
-      "a": "achille",
-      "b": "patroclo",
-      "fromA": "amici",
-      "fromB": "amici",
-      "source": "p. 72"
-    },
-    {
-      "a": "agamennone",
-      "b": "crise",
-      "fromA": "offende",
-      "fromB": "offeso da",
-      "source": "p. 74"
-    },
-    {
-      "a": "crise",
-      "b": "criseide",
-      "fromA": "padre",
-      "fromB": "figlia",
-      "source": "p. 74"
-    },
-    {
-      "a": "agamennone",
-      "b": "criseide",
-      "fromA": "tiene come schiava",
-      "fromB": "schiava di",
-      "source": "p. 74"
-    },
-    {
-      "a": "agamennone",
-      "b": "briseide",
-      "fromA": "prende",
-      "fromB": "presa da",
-      "source": "p. 74"
-    },
-    {
-      "a": "briseide",
-      "b": "achille",
-      "fromA": "schiava di",
-      "fromB": "Briseide presa",
-      "source": "p. 74"
-    },
-    {
-      "a": "ettore",
-      "b": "patroclo",
-      "fromA": "uccide",
-      "fromB": "ucciso da",
-      "source": "p. 72"
-    },
-    {
-      "a": "achille",
-      "b": "ettore",
-      "fromA": "uccide",
-      "fromB": "ucciso da",
-      "source": "p. 75"
-    },
-    {
-      "a": "priamo",
-      "b": "achille",
-      "fromA": "riscatta Ettore",
-      "fromB": "riceve il riscatto",
-      "source": "p. 75"
-    },
-    {
-      "a": "apollo",
-      "b": "crise",
-      "fromA": "ha come sacerdote",
-      "fromB": "sacerdote di",
-      "source": "p. 74"
-    },
-    {
-      "a": "zeus",
-      "b": "teti",
-      "fromA": "promette",
-      "fromB": "riceve la promessa",
-      "source": "p. 74"
-    },
-    {
-      "a": "efesto",
-      "b": "achille",
-      "fromA": "forgia le armi",
-      "fromB": "riceve le armi",
-      "source": "p. 75"
-    },
-    {
-      "a": "paride",
-      "b": "era",
-      "fromA": "giudica",
-      "fromB": "giudicata da",
-      "source": "p. 73"
-    },
-    {
-      "a": "paride",
-      "b": "atena",
-      "fromA": "giudica",
-      "fromB": "giudicata da",
-      "source": "p. 73"
-    },
-    {
-      "a": "paride",
-      "b": "afrodite",
-      "fromA": "giudica",
-      "fromB": "giudicata da",
-      "source": "p. 73"
-    },
-    {
-      "a": "calcante",
-      "b": "criseide",
-      "fromA": "chiede la restituzione",
-      "fromB": "restituita secondo",
-      "source": "p. 74"
     }
   ],
   "placesAegean": [
     {
-      "id": "itaca",
-      "name": "Itaca",
-      "labelPos": "right",
-      "x": 118,
-      "y": 392,
-      "description": "Itaca è indicata sulla mappa del libro.",
-      "source": "p. 72"
-    },
-    {
-      "id": "ftia",
-      "name": "Ftia",
-      "labelPos": "left",
-      "x": 268,
-      "y": 168,
-      "description": "Ftia è indicata sulla mappa del libro.",
-      "source": "p. 72"
-    },
-    {
       "id": "micene",
       "name": "Micene",
-      "labelPos": "right",
-      "x": 248,
-      "y": 528,
-      "description": "Micene è la città di Agamennone.",
-      "who": ["agamennone"],
+      "kind": "city",
+      "desktop": [23, 33],
+      "mobile": [18, 49],
+      "dotDesktop": [23, 36],
+      "dotMobile": [18, 52],
       "source": "pp. 72, 73"
     },
     {
       "id": "sparta",
       "name": "Sparta",
-      "labelPos": "right",
-      "x": 286,
-      "y": 638,
-      "description": "Sparta è la città di Menelao ed Elena.",
-      "who": ["menelao", "elena"],
+      "kind": "city",
+      "desktop": [17, 91],
+      "mobile": [23, 91],
+      "dotDesktop": [17, 88],
+      "dotMobile": [23, 88],
       "source": "pp. 72, 73"
-    },
-    {
-      "id": "aulide",
-      "name": "Aulide",
-      "labelPos": "left",
-      "x": 336,
-      "y": 292,
-      "description": "Aulide è indicata sulla mappa del libro, sulla costa greca.",
-      "source": "p. 73"
     },
     {
       "id": "troia",
       "name": "Troia / Ilio",
-      "short": "Troia",
-      "labelPos": "right",
-      "x": 812,
-      "y": 248,
-      "description": "Troia, detta anche Ilio, è la città di Priamo. Il titolo Iliade deriva da Ilio.",
-      "who": ["priamo", "ecuba", "ettore", "paride"],
-      "source": "pp. 72, 75"
+      "kind": "city",
+      "desktop": [84, 22],
+      "mobile": [77, 15],
+      "dotDesktop": [84, 25],
+      "dotMobile": [77, 18],
+      "source": "p. 72"
+    },
+    {
+      "id": "asia",
+      "name": "Asia Minore",
+      "kind": "region",
+      "desktop": [87, 70],
+      "mobile": [80, 65],
+      "source": "p. 72"
     }
   ],
   "placesTroy": [
     {
       "id": "campo",
       "name": "Campo acheo",
-      "short": "Campo",
-      "labelPos": "above",
-      "x": 300,
-      "y": 318,
-      "description": "Il campo acheo, detto anche accampamento acheo.",
+      "kind": "place",
+      "desktop": [30, 9],
+      "mobile": [16, 33],
       "source": "p. 74"
     },
     {
       "id": "tenda",
       "name": "Tende di Achille",
-      "short": "Tende",
-      "labelPos": "above",
-      "x": 172,
-      "y": 510,
-      "description": "Le tende di Achille, dove Priamo si reca a riscattare il corpo di Ettore.",
+      "kind": "place",
+      "desktop": [30, 91],
+      "mobile": [17, 87],
       "source": "p. 75"
+    },
+    {
+      "id": "troia",
+      "name": "Troia / Ilio",
+      "kind": "city",
+      "desktop": [80, 14],
+      "mobile": [69, 3],
+      "source": "p. 72"
     },
     {
       "id": "navi",
       "name": "Navi achee",
-      "short": "Navi",
-      "labelPos": "right",
-      "x": 340,
-      "y": 610,
-      "description": "Le navi achee, che Ettore arriva a incendiare.",
+      "kind": "place",
+      "desktop": [12, 80],
+      "mobile": [78, 86],
       "source": "p. 74"
-    },
-    {
-      "id": "mura",
-      "name": "Mura di Troia",
-      "short": "Troia",
-      "x": 835,
-      "y": 300,
-      "description": "Le mura di Troia, intorno alle quali Achille trascina il corpo di Ettore.",
-      "who": ["priamo", "ecuba", "ettore", "paride"],
-      "source": "p. 75"
     }
   ],
-  "stagesAegean": [
+  "stages": [
     {
       "id": "nozze",
-      "badge": "Antefatto · Tappa 1",
-      "tick": ["Tappa 1", "Nozze"],
-      "title": "Le nozze di Teti e Peleo",
-      "lines": ["Teti e Peleo si sposano."],
-      "quiz": "Chi si sposa all'inizio dell'antefatto?",
-      "quizAnswer": "Teti e Peleo",
+      "t": -4,
+      "map": 1,
+      "when": "Antefatto",
+      "tick": "1",
+      "title": "Il banchetto nuziale",
+      "short": "Nozze",
+      "lines": ["Si tiene il banchetto per il matrimonio di Teti e Peleo."],
       "positions": {
-        "teti": [430, 168],
-        "peleo": [530, 198]
-      },
-      "paths": [],
-      "where": {
-        "teti": "Alle sue nozze con Peleo.",
-        "peleo": "Alle sue nozze con Teti."
+        "teti": [47, 43, 38, 43],
+        "peleo": [59, 43, 62, 43]
       },
       "source": "p. 73"
     },
     {
       "id": "mela",
-      "badge": "Antefatto · Tappa 2",
-      "tick": ["Tappa 2", "Mela d'oro"],
+      "t": -3,
+      "map": 1,
+      "when": "Antefatto",
+      "tick": "2",
       "title": "Eris lancia la mela d'oro",
+      "short": "Mela d'oro",
       "lines": [
-        "Eris, dea della discordia, non è invitata al banchetto.",
-        "Lancia una mela d'oro con su scritto «Alla più bella»."
+        "Eris, dea della discordia, arriva al banchetto nuziale, pur non essendo stata invitata.",
+        "Lancia una mela d'oro con su scritto «Alla più bella».",
+        "Era, Atena e Afrodite dichiarano ciascuna di essere la più bella."
       ],
-      "quiz": "Che cosa lancia Eris?",
-      "quizAnswer": "Una mela d'oro",
       "positions": {
-        "teti": [420, 150],
-        "peleo": [530, 150],
-        "eris": [478, 268]
+        "eris": [52, 32, 50, 29],
+        "era": [43, 55, 24, 55],
+        "atena": [54, 55, 50, 55],
+        "afrodite": [65, 55, 76, 55]
       },
-      "paths": [],
-      "events": [
-        {
-          "x": 478,
-          "y": 330,
-          "text": "Mela d'oro",
-          "kind": "apple"
-        }
-      ],
-      "where": {
-        "teti": "Alle sue nozze con Peleo.",
-        "peleo": "Alle sue nozze con Teti.",
-        "eris": "Al banchetto nuziale, dove lancia la mela d'oro."
+      "event": {
+        "text": "Mela d'oro",
+        "kind": "apple",
+        "pos": [52, 70, 50, 73],
+        "source": "p. 73"
       },
       "source": "p. 73"
     },
     {
       "id": "giudizio",
-      "badge": "Antefatto · Tappa 3",
-      "tick": ["Tappa 3", "Giudizio"],
+      "t": -2,
+      "map": 1,
+      "when": "Antefatto",
+      "tick": "3",
       "title": "Il giudizio di Paride",
+      "short": "Paride",
       "lines": [
-        "Zeus decide che sarà Paride a scegliere.",
-        "Era promette di farlo diventare il più potente e il più ricco, Atena il più saggio, Afrodite l'amore della donna più bella.",
-        "Paride sceglie Afrodite."
+        "La contesa tra le dee provoca l'intervento di Zeus, che sceglie Paride per decidere.",
+        "Era promette a Paride di farlo diventare il più potente e il più ricco; Atena il più saggio; Afrodite l'amore della donna più bella, Elena.",
+        "Paride dà la mela ad Afrodite."
       ],
-      "quiz": "Chi sceglie Paride tra le tre dee?",
-      "quizAnswer": "Afrodite",
       "positions": {
-        "paride": [700, 268],
-        "era": [455, 128],
-        "atena": [545, 118],
-        "afrodite": [635, 148],
-        "zeus": [500, 78]
-      },
-      "paths": [
-        {
-          "d": "M800 250 C 760 250, 730 255, 710 262",
-          "faction": "troiani"
-        }
-      ],
-      "where": {
-        "paride": "Davanti a Era, Atena e Afrodite, che giudica.",
-        "era": "Davanti a Paride, che la giudica.",
-        "atena": "Davanti a Paride, che la giudica.",
-        "afrodite": "Davanti a Paride, che la giudica.",
-        "zeus": "Decide che sarà Paride a scegliere."
+        "zeus": [53, 25, 50, 23],
+        "era": [41, 43, 22, 45],
+        "atena": [53, 43, 50, 45],
+        "afrodite": [65, 43, 78, 45],
+        "paride": [53, 65, 50, 70]
       },
       "source": "p. 73"
     },
     {
       "id": "sparta",
-      "badge": "Antefatto · Tappa 4",
-      "tick": ["Tappa 4", "Sparta"],
+      "t": -1,
+      "map": 1,
+      "when": "Antefatto",
+      "tick": "4",
       "title": "Paride a Sparta",
+      "short": "Sparta",
       "lines": [
-        "Durante un viaggio a Sparta, Paride rapisce Elena.",
-        "La conduce a Troia come sua sposa."
+        "Durante un viaggio a Sparta, Paride rapisce Elena e la conduce a Troia come sua sposa."
       ],
-      "quiz": "Dove va Paride e chi rapisce?",
-      "quizAnswer": "Va a Sparta e rapisce Elena",
       "positions": {
-        "paride": [360, 560],
-        "elena": [300, 620],
-        "menelao": [230, 575]
-      },
-      "labels": {
-        "menelao": "left",
-        "elena": "below"
-      },
-      "paths": [
-        {
-          "d": "M790 270 C 700 400, 520 520, 380 575",
-          "faction": "troiani"
-        }
-      ],
-      "where": {
-        "paride": "A Sparta, dove rapisce Elena.",
-        "elena": "A Sparta: Paride la rapisce.",
-        "menelao": "A Sparta, re e sposo di Elena."
+        "paride": [24, 77, 27, 78],
+        "elena": [35, 80, 53, 80],
+        "menelao": [16, 65, 20, 61]
       },
       "source": "p. 73"
     },
     {
       "id": "spedizione",
-      "badge": "Antefatto · Tappa 5",
-      "tick": ["Tappa 5", "Spedizione"],
-      "title": "La spedizione contro Troia",
+      "t": 0,
+      "map": 1,
+      "when": "Antefatto",
+      "tick": "5",
+      "title": "La spedizione achea contro Troia",
+      "short": "Spedizione",
       "lines": [
-        "Menelao si reca dal fratello Agamennone, re di Micene.",
-        "Agamennone chiama a raccolta i principi achei per organizzare una spedizione contro Troia."
+        "La guerra, secondo la tradizione, inizia a causa del rapimento di Elena.",
+        "Menelao si reca dal fratello Agamennone, re di Micene, che chiama a raccolta tutti i principi achei per organizzare una spedizione contro Troia.",
+        "Nell'antefatto, Agamennone offende anche Crise."
       ],
-      "quiz": "Chi chiama a raccolta i principi achei?",
-      "quizAnswer": "Agamennone",
       "positions": {
-        "agamennone": [248, 500],
-        "menelao": [286, 610]
+        "menelao": [19, 51, 23, 57],
+        "agamennone": [31, 49, 46, 53],
+        "achei": [49, 62, 43, 73],
+        "paride": [76, 34, 72, 27],
+        "elena": [86, 43, 82, 44]
       },
-      "labels": {
-        "agamennone": "left",
-        "menelao": "left"
-      },
-      "paths": [
-        {
-          "d": "M286 620 C 270 580, 255 545, 248 512",
-          "faction": "achei"
-        },
-        {
-          "d": "M270 500 C 420 430, 620 320, 790 260",
-          "faction": "achei"
-        }
-      ],
-      "where": {
-        "agamennone": "A Micene: chiama a raccolta i principi achei.",
-        "menelao": "Si reca dal fratello Agamennone."
-      },
-      "source": "p. 72"
-    }
-  ],
-  "stagesTroy": [
-    {
-      "id": "crise",
-      "badge": "L'antefatto",
-      "tick": ["Antefatto", ""],
-      "title": "Agamennone offende Crise",
-      "lines": [
-        "Agamennone offende Crise, sacerdote di Apollo.",
-        "Rifiuta un ricco riscatto e tiene Criseide come schiava."
-      ],
-      "quiz": "Chi offende Agamennone all'inizio della narrazione?",
-      "quizAnswer": "Crise",
-      "positions": {
-        "agamennone": [360, 360],
-        "crise": [250, 390],
-        "criseide": [320, 400]
-      },
-      "paths": [],
-      "where": {
-        "agamennone": "Offende Crise.",
-        "crise": "Offeso da Agamennone.",
-        "criseide": "Tenuta da Agamennone come schiava."
-      },
-      "source": "p. 74"
+      "source": "pp. 72, 73, 74"
     },
     {
       "id": "peste",
-      "badge": "Giorni 1–9",
-      "tick": ["1–9", ""],
+      "t": 1,
+      "map": 2,
+      "when": "Giorni 1–9",
+      "tick": "1",
       "title": "La peste nel campo acheo",
+      "short": "Peste",
+      "books": "Libri I–IX",
       "lines": [
-        "Apollo diffonde la peste nell'accampamento acheo.",
-        "Calcante annuncia che solo la restituzione di Criseide potrà placare Apollo."
+        "Nell'antefatto Agamennone offende Crise, rifiutando con parole arroganti un ricco riscatto per sua figlia Criseide.",
+        "Nei giorni 1–9 Apollo diffonde la peste nell'accampamento acheo.",
+        "Calcante annuncia che solo la restituzione di Criseide al padre potrà placare Apollo e far cessare la pestilenza."
       ],
-      "quiz": "Chi manda la peste nei giorni 1–9?",
-      "quizAnswer": "Apollo",
+      "extra": ["criseide", "calcante"],
       "positions": {
-        "apollo": [640, 62],
-        "agamennone": [330, 410],
-        "calcante": [280, 450]
+        "apollo": [44, 29, 70, 43],
+        "agamennone": [30, 24, 25, 43],
+        "crise": [20, 39, 46, 51],
+        "achei": [35, 43, 25, 57]
       },
-      "paths": [
-        {
-          "d": "M630 90 C 560 180, 450 280, 340 380",
-          "faction": "dei"
-        }
-      ],
-      "events": [
-        {
-          "x": 372,
-          "y": 500,
-          "text": "Peste",
-          "kind": "plague"
-        }
-      ],
-      "where": {
-        "apollo": "Manda la peste sul campo acheo.",
-        "agamennone": "Nel campo acheo, colpito dalla peste.",
-        "calcante": "Annuncia che solo la restituzione di Criseide potrà placare Apollo."
+      "event": {
+        "text": "Pestilenza",
+        "kind": "plague",
+        "pos": [49, 43, 73, 58],
+        "source": "p. 74"
       },
       "source": "p. 74"
     },
     {
       "id": "ira",
-      "badge": "Giorno 11 · Libri I–IX",
-      "tick": ["11", "I–IX"],
+      "t": 11,
+      "map": 2,
+      "when": "Giorno 11",
+      "tick": "11",
       "title": "L'ira di Achille",
+      "short": "Ira",
+      "books": "Libri I–IX",
       "lines": [
-        "Agamennone e Achille si affrontano in assemblea.",
-        "Agamennone prende Briseide, la schiava di Achille.",
-        "Achille si ritira dalla guerra, insieme ai Mirmidoni e a Patroclo."
+        "Agamennone accetta di restituire Criseide, ma pretende in cambio Briseide, la schiava di Achille.",
+        "Agamennone e Achille si affrontano in assemblea. Achille si adira e si ritira dalla guerra.",
+        "Anche i Mirmidoni e Patroclo si rifiutano di continuare a combattere agli ordini di Agamennone.",
+        "Senza Achille, nonostante il valore di Odisseo, Diomede e Aiace, l'esercito acheo subisce gravi perdite."
       ],
-      "quiz": "Cosa fa Achille al giorno 11?",
-      "quizAnswer": "Si ritira dalla guerra",
+      "extra": ["mirmidoni", "odisseo", "diomede", "aiace"],
       "positions": {
-        "achille": [150, 370],
-        "patroclo": [150, 470],
-        "briseide": [300, 460],
-        "agamennone": [390, 390]
+        "agamennone": [23, 29, 24, 44],
+        "briseide": [38, 31, 49, 46],
+        "achille": [24, 71, 27, 72],
+        "patroclo": [38, 72, 53, 72]
       },
-      "paths": [
-        {
-          "d": "M250 420 C 290 430, 310 435, 330 438",
-          "faction": "achei"
-        }
-      ],
-      "where": {
-        "achille": "Si è ritirato per l'ira, con Patroclo.",
-        "patroclo": "Con Achille, ritirato dalla guerra.",
-        "briseide": "Presa da Agamennone.",
-        "agamennone": "In assemblea: ha preso Briseide."
-      },
-      "source": "p. 74"
+      "source": "pp. 72, 74"
     },
     {
       "id": "zeus",
-      "badge": "Giorno 18",
-      "tick": ["18", ""],
+      "t": 18,
+      "map": 2,
+      "when": "Giorno 18",
+      "tick": "18",
       "title": "La promessa di Zeus",
+      "short": "Zeus",
+      "books": "Libri I–IX",
       "lines": [
         "Zeus promette a Teti, madre di Achille, di favorire i Troiani in battaglia."
       ],
-      "quiz": "Che cosa promette Zeus a Teti?",
-      "quizAnswer": "Di favorire i Troiani in battaglia",
       "positions": {
-        "zeus": [440, 58],
-        "teti": [560, 58]
-      },
-      "paths": [],
-      "where": {
-        "zeus": "Promette a Teti di favorire i Troiani.",
-        "teti": "Davanti a Zeus, riceve la promessa."
+        "zeus": [53, 30, 35, 43],
+        "teti": [64, 30, 61, 44],
+        "achille": [24, 71, 27, 72],
+        "troiani": [80, 43, 69, 21]
       },
       "source": "p. 74"
     },
     {
-      "id": "rifiuto",
-      "badge": "Giorno 21",
-      "tick": ["21", ""],
+      "id": "doni",
+      "t": 21,
+      "map": 2,
+      "when": "Giorno 21",
+      "tick": "21",
       "title": "Achille rifiuta di tornare",
+      "short": "Doni",
+      "books": "Libri I–IX",
       "lines": [
-        "Agamennone chiede ad Achille di tornare in battaglia.",
-        "Achille rifiuta.",
-        "Nei libri I–IX, Ettore arriva a incendiare le navi achee."
+        "Agamennone chiede ad Achille di tornare in battaglia, ma l'eroe rifiuta.",
+        "Nei libri I–IX Agamennone manda una delegazione con ricchi doni per tentare di placare l'ira di Achille.",
+        "Nei libri I–IX Ettore, il più valoroso eroe troiano, arriva a incendiare le navi achee."
       ],
-      "quiz": "Cosa fa Achille al giorno 21?",
-      "quizAnswer": "Rifiuta di tornare in battaglia",
       "positions": {
-        "achille": [150, 380],
-        "patroclo": [150, 460],
-        "agamennone": [330, 420],
-        "ettore": [500, 560]
+        "agamennone": [30, 29, 26, 44],
+        "achille": [24, 71, 24, 67],
+        "patroclo": [38, 72, 47, 68],
+        "ettore": [16, 87, 74, 79]
       },
-      "paths": [
-        {
-          "d": "M800 400 C 720 480, 620 540, 530 575",
-          "faction": "troiani"
-        }
-      ],
-      "events": [
-        {
-          "x": 430,
-          "y": 640,
-          "text": "Navi in fiamme",
-          "kind": "fire"
-        }
-      ],
-      "where": {
-        "achille": "Rifiuta di tornare in battaglia.",
-        "patroclo": "Con Achille, ritirato dalla guerra.",
-        "agamennone": "Chiede ad Achille di tornare in battaglia.",
-        "ettore": "Arriva a incendiare le navi achee."
+      "event": {
+        "text": "Navi in fiamme",
+        "kind": "fire",
+        "pos": [29, 89, 48, 85],
+        "source": "p. 74"
       },
       "source": "p. 74"
     },
     {
       "id": "patroclo",
-      "badge": "Giorno 28 · Libri X–XVII",
-      "tick": ["28", "X–XVII"],
+      "t": 28,
+      "map": 2,
+      "when": "Giorno 28",
+      "tick": "28",
       "title": "La morte di Patroclo",
+      "short": "Patroclo",
+      "books": "Libri X–XVII",
       "lines": [
-        "Patroclo indossa le armi di Achille e scende in campo con i Mirmidoni.",
-        "Ettore uccide Patroclo in battaglia.",
-        "Achille decide di tornare a combattere."
+        "Patroclo, preoccupato per la difficile situazione degli Achei, chiede ad Achille di poter indossare le sue armi e scendere in campo.",
+        "Col permesso di Achille, i Mirmidoni tornano a combattere mentre Ettore sta appiccando il fuoco alle navi, e respingono i Troiani.",
+        "Ettore uccide Patroclo in battaglia. Achille decide di tornare a combattere."
       ],
-      "quiz": "Chi uccide Patroclo al giorno 28?",
-      "quizAnswer": "Ettore",
       "positions": {
-        "patroclo": [500, 430],
-        "ettore": [600, 430],
-        "achille": [150, 390]
+        "patroclo": [52, 37, 35, 39],
+        "ettore": [65, 34, 60, 36],
+        "mirmidoni": [54, 58, 43, 55],
+        "troiani": [67, 56, 69, 52],
+        "achille": [24, 71, 26, 76]
       },
-      "paths": [
-        {
-          "d": "M230 410 C 320 410, 420 420, 480 428",
-          "faction": "achei"
-        },
-        {
-          "d": "M800 370 C 720 380, 660 400, 620 420",
-          "faction": "troiani"
-        }
-      ],
       "dead": ["patroclo"],
-      "where": {
-        "patroclo": "In battaglia, con le armi di Achille. Qui Ettore lo uccide.",
-        "ettore": "In battaglia, dove uccide Patroclo.",
-        "achille": "Decide di tornare a combattere."
-      },
       "source": "pp. 74, 75"
     },
     {
-      "id": "ettore",
-      "badge": "Giorno 31 · Libri XVIII–XXII",
-      "tick": ["31", "XVIII–XXII"],
-      "title": "Achille uccide Ettore",
+      "id": "duello",
+      "t": 31,
+      "map": 2,
+      "when": "Giorno 31",
+      "tick": "31",
+      "title": "Achille torna in campo",
+      "short": "Duello",
+      "books": "Libri XVIII–XXII",
       "lines": [
-        "Achille torna a combattere con le nuove armi forgiate da Efesto.",
-        "Uccide Ettore in duello e fa scempio del suo corpo.",
-        "Trascina il corpo intorno alle mura di Troia, sotto gli occhi di Priamo ed Ecuba."
+        "Achille, disperato per la morte di Patroclo, decide di tornare a combattere per vendicarsi di Ettore.",
+        "Indossa le nuove armi forgiate appositamente da Efesto. Gli Achei riescono a raddrizzare le sorti della guerra.",
+        "Achille uccide Ettore in duello. Lega il suo cadavere al carro da guerra e lo trascina intorno alle mura di Troia, sotto gli occhi dei genitori di Ettore, Priamo ed Ecuba."
       ],
-      "quiz": "Chi uccide Ettore al giorno 31?",
-      "quizAnswer": "Achille",
+      "extra": ["efesto", "achei"],
       "positions": {
-        "achille": [640, 430],
-        "ettore": [710, 430],
-        "efesto": [640, 58],
-        "priamo": [820, 250],
-        "ecuba": [860, 290]
+        "achille": [61, 48, 35, 40],
+        "ettore": [65, 66, 51, 45],
+        "priamo": [77, 38, 58, 19],
+        "ecuba": [86, 48, 81, 22],
+        "efesto": [52, 27, 69, 65]
       },
       "dead": ["ettore"],
-      "paths": [
-        {
-          "d": "M230 420 C 360 420, 500 420, 600 420",
-          "faction": "achei"
-        },
-        {
-          "d": "M640 90 C 640 200, 640 320, 640 400",
-          "faction": "dei"
-        },
-        {
-          "d": "M770 250 C 880 250, 905 330, 905 420 C 905 520, 860 560, 790 555 C 740 550, 735 470, 760 420",
-          "faction": "achei",
-          "loop": true
-        }
-      ],
-      "where": {
-        "achille": "Davanti alle mura di Troia: ha ucciso Ettore.",
-        "ettore": "Davanti alle mura: è stato ucciso da Achille.",
-        "efesto": "Ha forgiato le nuove armi di Achille.",
-        "priamo": "Sotto gli occhi dei genitori, intorno alle mura di Troia.",
-        "ecuba": "Sotto gli occhi dei genitori, intorno alle mura di Troia."
-      },
       "source": "p. 75"
     },
     {
       "id": "riscatto",
-      "badge": "Giorno 43 · Libri XXIII–XXIV",
-      "tick": ["43", "XXIII–XXIV"],
+      "t": 43,
+      "map": 2,
+      "when": "Giorno 43",
+      "tick": "43",
       "title": "Priamo riscatta il corpo di Ettore",
+      "short": "Riscatto",
+      "books": "Libri XXIII–XXIV",
       "lines": [
-        "Achille organizza solenni funerali per Patroclo, con gare sportive.",
-        "Priamo si reca alle tende di Achille e riscatta il corpo di Ettore.",
-        "L'ira di Achille si placa e l'eroe restituisce il corpo."
+        "Achille organizza solenni funerali per Patroclo, durante i quali si disputano gare sportive.",
+        "Gli dèi, disgustati perché Achille ha deciso di lasciare insepolto il corpo di Ettore, spingono Priamo a recarsi al campo acheo.",
+        "Priamo arriva alle tende di Achille e riscatta il corpo di Ettore. L'ira di Achille si placa e Achille restituisce il corpo.",
+        "La linea del tempo del libro indica una tregua di 9 giorni, giorni 43–52."
       ],
-      "quiz": "Cosa fa Priamo al giorno 43?",
-      "quizAnswer": "Riscatta il corpo di Ettore",
       "positions": {
-        "achille": [140, 360],
-        "priamo": [280, 430]
-      },
-      "paths": [
-        {
-          "d": "M800 330 C 650 330, 480 360, 300 392",
-          "faction": "troiani"
-        }
-      ],
-      "events": [
-        {
-          "x": 520,
-          "y": 500,
-          "text": "Funerali di Patroclo",
-          "kind": "flame"
-        }
-      ],
-      "where": {
-        "achille": "Alle sue tende, dove riceve Priamo.",
-        "priamo": "Alle tende di Achille, per riscattare il corpo di Ettore."
+        "achille": [24, 71, 27, 72],
+        "priamo": [38, 68, 53, 70],
+        "achei": [30, 31, 29, 46]
       },
       "source": "p. 75"
     },
     {
-      "id": "tregua",
-      "badge": "Giorni 43–52",
-      "tick": ["43–52", ""],
-      "title": "La tregua di nove giorni",
-      "lines": ["C'è una tregua di 9 giorni."],
-      "quiz": "Quanti giorni dura la tregua?",
-      "quizAnswer": "9 giorni",
-      "positions": {},
-      "paths": [],
-      "where": {},
-      "source": "p. 75"
-    },
-    {
-      "id": "cremazione",
-      "badge": "Giorno 51",
-      "tick": ["51", ""],
-      "title": "Ettore viene cremato",
+      "id": "funerali",
+      "t": 51,
+      "map": 2,
+      "when": "Giorno 51",
+      "tick": "51",
+      "title": "I funerali di Ettore",
+      "short": "Funerali",
       "lines": [
-        "Ettore viene cremato.",
-        "Il poema si chiude con i solenni funerali di Ettore."
+        "Il giorno 51 Ettore viene cremato.",
+        "Il poema si chiude con i solenni funerali di Ettore.",
+        "La linea del tempo del libro indica una tregua di 9 giorni, giorni 43–52."
       ],
-      "quiz": "Cosa succede al giorno 51?",
-      "quizAnswer": "Ettore viene cremato",
       "positions": {},
-      "paths": [],
-      "events": [
-        {
-          "x": 700,
-          "y": 430,
-          "text": "Funerali di Ettore",
-          "kind": "flame"
-        }
-      ],
-      "where": {},
-      "source": "p. 75"
+      "event": {
+        "text": "Funerali di Ettore",
+        "kind": "flame",
+        "pos": [53, 51, 50, 53],
+        "source": "pp. 72, 75"
+      },
+      "source": "pp. 72, 75"
     },
     {
       "id": "fine",
+      "t": 52,
+      "map": 2,
+      "when": "Fine dell'Iliade",
+      "tick": "Fine",
+      "title": "La fine del poema",
+      "short": "Fine",
       "closing": true,
-      "badge": "Fine dell'Iliade",
-      "tick": ["Fine", ""],
-      "title": "Attenzione all'interrogazione",
       "lines": [
-        "L'Iliade non narra la fine della guerra.",
-        "Il cavallo di legno non è raccontato nell'Iliade: sarà ricordato nell'Odissea e narrato nell'Eneide."
+        "L'Iliade si conclude con i funerali di Ettore.",
+        "Non narra la fine della guerra, che si risolverà a favore dei Greci con l'inganno del cavallo di legno.",
+        "Questo episodio sarà ricordato nell'Odissea e narrato da Virgilio nell'Eneide."
       ],
-      "quiz": "Il cavallo di legno è raccontato nell'Iliade?",
-      "quizAnswer": "No",
       "positions": {},
-      "paths": [],
-      "where": {},
+      "event": {
+        "text": "Funerali di Ettore",
+        "kind": "flame",
+        "pos": [53, 51, 50, 53],
+        "source": "p. 72"
+      },
       "source": "p. 72"
     }
   ],
-  "relationLayout": {
-    "peleo": [120, 78],
-    "achille": [280, 78],
-    "briseide": [120, 168],
-    "patroclo": [280, 168],
-    "criseide": [120, 258],
-    "calcante": [280, 258],
-    "odisseo": [120, 348],
-    "agamennone": [290, 348],
-    "diomede": [120, 438],
-    "menelao": [290, 438],
-    "aiace": [120, 528],
-    "elena": [280, 528],
-    "eris": [430, 72],
-    "era": [545, 72],
-    "zeus": [660, 72],
-    "atena": [430, 168],
-    "apollo": [545, 168],
-    "teti": [660, 168],
-    "afrodite": [455, 268],
-    "efesto": [620, 268],
-    "paride": [790, 110],
-    "ettore": [920, 110],
-    "priamo": [790, 230],
-    "ecuba": [920, 230],
-    "crise": [855, 360]
-  }
+  "whyLinks": [
+    {
+      "id": "mela",
+      "to": "mela",
+      "cause": "Eris lancia la mela d'oro per la più bella",
+      "effect": "le tre dee si dichiarano la più bella e nasce una contesa",
+      "quote": "Eris [...] lanciò una mela d'oro con su scritto “Alla più bella”. Le tre dee presenti, Era, Atena e Afrodite, subito dichiararono di essere la più bella e di avere quindi diritto alla mela. Ne nacque una contesa [...].",
+      "source": "p. 73"
+    },
+    {
+      "id": "zeus",
+      "to": "giudizio",
+      "cause": "Nasce una contesa tra Era, Atena e Afrodite",
+      "effect": "interviene Zeus",
+      "quote": "Ne nacque una contesa che provocò l'intervento di Zeus.",
+      "source": "p. 73"
+    },
+    {
+      "id": "elena",
+      "to": "sparta",
+      "cause": "Afrodite fa una promessa a Paride",
+      "effect": "Paride rapisce Elena",
+      "quote": "Secondo la tradizione, il rapimento di Elena ebbe luogo per una promessa fatta dalla dea Afrodite a Paride.",
+      "source": "p. 73"
+    },
+    {
+      "id": "guerra",
+      "to": "spedizione",
+      "cause": "Paride rapisce Elena",
+      "effect": "inizia la guerra tra Achei e Troiani",
+      "quote": "Secondo la tradizione, la guerra era iniziata a causa del rapimento di Elena [...] da parte del troiano Paride [...].",
+      "source": "p. 72"
+    },
+    {
+      "id": "peste",
+      "to": "peste",
+      "cause": "Agamennone offende Crise, sacerdote di Apollo",
+      "effect": "Apollo provoca una pestilenza nel campo acheo",
+      "quote": "Il campo acheo è devastato da una pestilenza, provocata dall'ira del dio Apollo contro il re Agamennone, capo dell'esercito: il re ha infatti offeso il sacerdote di Apollo, Crise [...].",
+      "source": "p. 74"
+    },
+    {
+      "id": "ira",
+      "to": "ira",
+      "cause": "Agamennone pretende Briseide",
+      "effect": "Achille si adira e smette di combattere",
+      "quote": "Agamennone accetta ma pretende, in cambio di Criseide, la schiava di Achille, Briseide. La pretesa di Agamennone scatena l'ira dell'eroe Achille, il quale si rifiuta [...] di continuare a combattere [...].",
+      "source": "p. 74"
+    },
+    {
+      "id": "perdite",
+      "to": "zeus",
+      "note": "Libri I–IX",
+      "cause": "Gli Achei combattono senza Achille",
+      "effect": "l'esercito acheo subisce gravi perdite",
+      "quote": "Senza Achille, e nonostante il valore di guerrieri come Odisseo, Diomede e Aiace, l'esercito acheo subisce gravi perdite.",
+      "source": "p. 74"
+    },
+    {
+      "id": "patroclo",
+      "to": "patroclo",
+      "cause": "Patroclo è preoccupato per gli Achei",
+      "effect": "chiede ad Achille le sue armi per scendere in campo",
+      "quote": "Patroclo, preoccupato per la difficile situazione degli Achei, chiede ad Achille di poter indossare le sue armi e di scendere in campo [...].",
+      "source": "p. 74"
+    },
+    {
+      "id": "vendetta",
+      "to": "duello",
+      "cause": "Ettore uccide Patroclo",
+      "effect": "Achille decide di tornare a combattere per vendicarsi",
+      "quote": "Achille, disperato per la morte di Patroclo, decide di tornare a combattere per vendicarsi di Ettore.",
+      "source": "p. 75"
+    },
+    {
+      "id": "dei",
+      "to": "riscatto",
+      "cause": "Achille decide di lasciare insepolto il corpo di Ettore",
+      "effect": "gli dèi spingono Priamo a recarsi al campo acheo",
+      "quote": "Intanto gli dèi, disgustati dal comportamento di Achille, che ha deciso di lasciare insepolto il corpo di Ettore, spingono il re Priamo a recarsi al campo acheo [...].",
+      "source": "p. 75"
+    },
+    {
+      "id": "restituzione",
+      "to": "riscatto",
+      "within": true,
+      "cause": "Priamo arriva davanti ad Achille e gli bacia la mano",
+      "effect": "l'ira di Achille si placa e Achille restituisce il corpo di Ettore",
+      "quote": "Di fronte al vecchio re, che giunge al punto di baciare la mano di chi gli ha ucciso il figlio, l'ira di Achille si placa e l'eroe acheo restituisce il corpo di Ettore.",
+      "source": "p. 75"
+    }
+  ],
+  "questions": [
+    {
+      "id": "paride",
+      "stage": "giudizio",
+      "intro": "Era, Atena e Afrodite fanno ciascuna un'offerta a Paride.",
+      "question": "Cosa avresti scelto tu al posto di Paride?",
+      "answer": "Paride diede la mela ad Afrodite, che gli aveva promesso l'amore della donna più bella, Elena.",
+      "quote": "Paride diede la mela ad Afrodite [...].",
+      "source": "p. 73"
+    },
+    {
+      "id": "achille",
+      "stage": "ira",
+      "intro": "Agamennone pretende Briseide, la schiava di Achille.",
+      "question": "Cosa faresti tu al posto di Achille?",
+      "answer": "Achille si adira e, insieme ai Mirmidoni e a Patroclo, si rifiuta di continuare a combattere agli ordini di Agamennone.",
+      "quote": "La pretesa di Agamennone scatena l'ira dell'eroe Achille, il quale si rifiuta, insieme ai suoi guerrieri (i Mirmidoni) e al fedele amico Patroclo, di continuare a combattere agli ordini di Agamennone.",
+      "source": "p. 74"
+    },
+    {
+      "id": "patroclo",
+      "stage": "patroclo",
+      "intro": "Gli Achei sono in difficoltà.",
+      "question": "Cosa faresti tu al posto di Patroclo?",
+      "answer": "Patroclo chiede ad Achille di poter indossare le sue armi e di scendere in campo. Con il permesso di Achille, i Mirmidoni tornano a combattere.",
+      "quote": "Patroclo, preoccupato per la difficile situazione degli Achei, chiede ad Achille di poter indossare le sue armi e di scendere in campo; i Mirmidoni, col permesso di Achille, tornano a combattere [...].",
+      "source": "p. 74"
+    },
+    {
+      "id": "priamo",
+      "stage": "riscatto",
+      "intro": "Priamo, genitore di Ettore, chiede ad Achille la restituzione del corpo del figlio.",
+      "question": "Cosa faresti tu al posto di Achille?",
+      "answer": "Di fronte a Priamo, che bacia la mano di chi gli ha ucciso il figlio, l'ira di Achille si placa e Achille restituisce il corpo di Ettore.",
+      "quote": "Di fronte al vecchio re, che giunge al punto di baciare la mano di chi gli ha ucciso il figlio, l'ira di Achille si placa e l'eroe acheo restituisce il corpo di Ettore.",
+      "source": "p. 75"
+    }
+  ]
 }

@@ -58,6 +58,94 @@ function chromePath() {
   return found;
 }
 
+async function layoutReport(page) {
+  return page.evaluate(() => {
+    const problems = [];
+    const doc = document.documentElement;
+    if (doc.scrollWidth > doc.clientWidth + 1) {
+      problems.push(`scroll orizzontale ${doc.scrollWidth}>${doc.clientWidth}`);
+    }
+    const visible = (node) => {
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      return (
+        style.visibility !== "hidden" &&
+        style.display !== "none" &&
+        Number(style.opacity) >= 0.5 &&
+        box.width > 2 &&
+        box.height > 2
+      );
+    };
+    const overlap = (a, b) =>
+      !(
+        a.right <= b.left ||
+        a.left >= b.right ||
+        a.bottom <= b.top ||
+        a.top >= b.bottom
+      );
+    const tokens = [...document.querySelectorAll(".token")]
+      .filter(visible)
+      .map((node) => ({
+        id: node.dataset.char,
+        box: node.getBoundingClientRect(),
+        label: node.querySelector(".nm")?.getBoundingClientRect(),
+      }));
+    const places = [...document.querySelectorAll(".place")]
+      .filter(visible)
+      .map((node) => ({ text: node.textContent, box: node.getBoundingClientRect() }));
+    const events = [...document.querySelectorAll(".event")]
+      .filter(visible)
+      .map((node) => ({ text: node.textContent, box: node.getBoundingClientRect() }));
+    for (let i = 0; i < tokens.length; i += 1) {
+      for (let j = i + 1; j < tokens.length; j += 1) {
+        if (overlap(tokens[i].box, tokens[j].box)) {
+          problems.push(`token ${tokens[i].id}/${tokens[j].id}`);
+        }
+        if (
+          tokens[i].label &&
+          tokens[j].label &&
+          overlap(tokens[i].label, tokens[j].label)
+        ) {
+          problems.push(`label ${tokens[i].id}/${tokens[j].id}`);
+        }
+      }
+      if (tokens[i].box.width < 43.5 || tokens[i].box.height < 43.5) {
+        problems.push(`token piccolo ${tokens[i].id}`);
+      }
+    }
+    for (const token of tokens) {
+      if (!token.label) continue;
+      for (const place of places) {
+        if (overlap(token.label, place.box)) {
+          problems.push(`label ${token.id} su ${place.text}`);
+        }
+      }
+      for (const event of events) {
+        if (overlap(token.label, event.box)) {
+          problems.push(`label ${token.id} su evento`);
+        }
+      }
+    }
+    for (let i = 0; i < places.length; i += 1) {
+      for (let j = i + 1; j < places.length; j += 1) {
+        if (overlap(places[i].box, places[j].box)) {
+          problems.push(`luogo ${places[i].text}/${places[j].text}`);
+        }
+      }
+    }
+    const targets = [
+      ...document.querySelectorAll("button, input[type=range], .pchip, .close"),
+    ].filter(visible);
+    for (const node of targets) {
+      const box = node.getBoundingClientRect();
+      if (box.width < 43.5 || box.height < 43.5) {
+        problems.push(`bersaglio piccolo ${node.id || node.className}`);
+      }
+    }
+    return problems;
+  });
+}
+
 const { server, origin } = await startServer();
 const browser = await puppeteer.launch({
   executablePath: chromePath(),
@@ -81,173 +169,162 @@ try {
 
   await page.setViewport({ width: 1280, height: 800 });
   await page.goto(origin + "/", { waitUntil: "networkidle0" });
-  await page.waitForSelector("#stagecard h2");
-
-  const title = await page.$eval("#stagecard h2", (node) => node.textContent);
-  if (!title.includes("Teti")) failures.push(`titolo iniziale inatteso: ${title}`);
-
-  await page.click("#next");
-  await page.waitForFunction(() =>
-    document.querySelector("#stagecard h2")?.textContent.includes("Eris"),
+  await page.waitForSelector("#slider");
+  const rangeType = await page.$eval("#slider", (node) => node.getAttribute("type"));
+  if (rangeType !== "range") failures.push("lo slider non è input[type=range]");
+  const startText = await page.$eval("#slider", (node) =>
+    node.getAttribute("aria-valuetext"),
   );
-  await page.click("#prev");
-  await page.waitForFunction(() =>
-    document.querySelector("#stagecard h2")?.textContent.includes("Teti"),
-  );
-
-  await page.setViewport({ width: 390, height: 844 });
-  await page.goto(origin + "/?level=2&stage=1&expand=1", { waitUntil: "networkidle0" });
-  const overflow = await page.evaluate(() => {
-    const doc = document.documentElement;
-    return {
-      scrollWidth: doc.scrollWidth,
-      clientWidth: doc.clientWidth,
-    };
-  });
-  if (overflow.scrollWidth > overflow.clientWidth + 1) {
-    failures.push(
-      `scroll orizzontale a 390px: ${overflow.scrollWidth} > ${overflow.clientWidth}`,
-    );
+  if (!startText || !startText.includes("Antefatto")) {
+    failures.push(`aria-valuetext iniziale inatteso: ${startText}`);
   }
 
-  const navi = await page.evaluate(() => {
-    const label = [...document.querySelectorAll(".place .lbl")].find((node) =>
-      /Navi/.test(node.textContent || ""),
-    );
-    if (!label) return { missing: true };
-    const box = label.getBoundingClientRect();
-    const map = document.querySelector("#mapwrap").getBoundingClientRect();
-    return {
-      missing: false,
-      clipped:
-        box.left < map.left - 1 ||
-        box.right > map.right + 1 ||
-        box.top < map.top - 1 ||
-        box.bottom > map.bottom + 1 ||
-        box.width < 8,
-    };
-  });
-  if (navi.missing) failures.push("etichetta Navi achee assente a 390px");
-  else if (navi.clipped) failures.push("etichetta Navi achee tagliata a 390px");
+  await page.focus("#slider");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#slider")
+      ?.getAttribute("aria-valuetext")
+      ?.toLowerCase()
+      .includes("mela"),
+  );
+  await page.keyboard.press("Home");
+  await page.waitForFunction(() =>
+    document.querySelector("#subtitle")?.textContent.includes("banchetto"),
+  );
+  await page.keyboard.press("End");
+  await page.waitForSelector("#sheet.ask");
+  const endAsk = await page.$eval("#sheetTitle", (node) => node.textContent);
+  if (!endAsk.includes("Paride")) {
+    failures.push(`End non si ferma sulla prima domanda: ${endAsk}`);
+  }
+  await page.click('[data-action="continue"]');
+  await page.goto(`${origin}/?day=51`, { waitUntil: "networkidle0" });
+  await page.focus("#slider");
+  await page.keyboard.press("End");
+  await page.waitForFunction(() =>
+    document.querySelector("#day")?.textContent.includes("Fine"),
+  );
+  await page.keyboard.press("Home");
+  await page.waitForFunction(() =>
+    document.querySelector("#subtitle")?.textContent.includes("banchetto"),
+  );
+  await page.keyboard.press("PageUp");
+  await page.waitForFunction(() =>
+    document.querySelector("#subtitle")?.textContent.toLowerCase().includes("mela"),
+  );
+  await page.keyboard.press("PageDown");
+  await page.waitForFunction(() =>
+    document.querySelector("#subtitle")?.textContent.includes("banchetto"),
+  );
 
-  const ids = await page.evaluate(async () => {
-    const response = await fetch("/data/iliade.json");
-    const payload = await response.json();
-    return payload.characters.map((character) => character.id);
-  });
-
-  await page.setViewport({ width: 1280, height: 800 });
-  for (const id of ids) {
-    await page.goto(`${origin}/?rel=1&sel=${id}`, { waitUntil: "networkidle0" });
-    const report = await page.evaluate(() => {
-      const pills = [...document.querySelectorAll("#dlgRel .relnode")].map((node) =>
-        node.getBoundingClientRect(),
-      );
-      const labels = [...document.querySelectorAll("#dlgRel g.rel-label rect")].map(
-        (node) => node.getBoundingClientRect(),
-      );
-      const headings = [...document.querySelectorAll("#dlgRel .relwrap svg text")]
-        .filter((node) => !node.closest("g.rel-label"))
-        .map((node) => node.getBoundingClientRect());
-      const hits = [];
-      const overlap = (a, b) =>
-        !(
-          a.right <= b.left ||
-          a.left >= b.right ||
-          a.bottom <= b.top ||
-          a.top >= b.bottom
-        );
-      for (let i = 0; i < pills.length; i += 1) {
-        for (let j = i + 1; j < pills.length; j += 1) {
-          if (overlap(pills[i], pills[j])) hits.push("pill-pill");
-        }
-      }
-      for (const label of labels) {
-        for (const pill of pills) if (overlap(label, pill)) hits.push("label-pill");
-        for (const heading of headings)
-          if (overlap(label, heading)) hits.push("label-heading");
-      }
-      for (let i = 0; i < labels.length; i += 1) {
-        for (let j = i + 1; j < labels.length; j += 1) {
-          if (overlap(labels[i], labels[j])) hits.push("label-label");
-        }
-      }
-      return hits;
-    });
-    if (report.length) failures.push(`relazioni ${id}: ${report.join(", ")}`);
+  await page.goto(`${origin}/?day=18`, { waitUntil: "networkidle0" });
+  const wrap = await page.$("#sliderWrap");
+  const box = await wrap.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.55, box.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.72, box.y + 22, { steps: 12 });
+  await page.mouse.up();
+  const dragged = await page.$eval("#day", (node) => node.textContent);
+  if (!/Giorno/.test(dragged))
+    failures.push(`trascinamento slider fallito: ${dragged}`);
+  const draggedDay = Number((dragged.match(/Giorno (\d+)/) || [])[1]);
+  if (!(draggedDay >= 21)) {
+    failures.push(`trascinamento non avanza: ${dragged}`);
   }
 
-  await page.setViewport({ width: 390, height: 844 });
-  for (const [level, count] of [
-    [1, 5],
-    [2, 11],
+  await page.goto(`${origin}/?day=31&why=1`, { waitUntil: "networkidle0" });
+  await page.waitForSelector("#why:not([hidden])");
+  const whyText = await page.$eval("#why", (node) => node.textContent);
+  if (!whyText.includes("Ettore uccide Patroclo") || !whyText.includes("p. 75")) {
+    failures.push(`scheda perché inattesa: ${whyText}`);
+  }
+  const whyUrl = await page.evaluate(() => location.search);
+  if (!whyUrl.includes("day=31") || !whyUrl.includes("why=1")) {
+    failures.push(`URL perché inatteso: ${whyUrl}`);
+  }
+
+  await page.goto(`${origin}/?day=11&why=1&ask=achille`, { waitUntil: "networkidle0" });
+  await page.waitForSelector("#sheet.ask");
+  const askTitle = await page.$eval("#sheetTitle", (node) => node.textContent);
+  if (!askTitle.includes("Achille")) failures.push(`domanda inattesa: ${askTitle}`);
+  const askFocus = await page.evaluate(() => document.activeElement?.id === "sheet");
+  if (!askFocus) failures.push("focus non passa alla domanda");
+  await page.click('[data-action="reveal"]');
+  await page.waitForSelector("#answer");
+  const answer = await page.$eval("#answer", (node) => node.textContent);
+  if (!answer.includes("Mirmidoni")) failures.push(`risposta inattesa: ${answer}`);
+  const answerFocus = await page.evaluate(
+    () => document.activeElement?.id === "answer",
+  );
+  if (!answerFocus) failures.push("focus non passa alla risposta");
+  await page.click('[data-action="continue"]');
+  await page.waitForFunction(() => document.querySelector("#sheet")?.hidden);
+  const afterAsk = await page.evaluate(() => document.activeElement?.id);
+  if (afterAsk !== "slider") failures.push(`focus dopo Continua: ${afterAsk}`);
+
+  await page.goto(`${origin}/?ask=paride`, { waitUntil: "networkidle0" });
+  await page.waitForSelector("#sheet.ask");
+  await page.click('[data-action="continue"]');
+  await page.waitForFunction(() => document.querySelector("#sheet")?.hidden);
+
+  await page.goto(`${origin}/?day=18`, { waitUntil: "networkidle0" });
+  await page.click("#btnDetails");
+  await page.waitForSelector("#sheet:not([hidden])");
+  const detailsFocus = await page.evaluate(
+    () => document.activeElement?.id === "sheet",
+  );
+  if (!detailsFocus) failures.push("focus non passa ai dettagli");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelector("#sheet")?.hidden);
+  const detailsBack = await page.evaluate(() => document.activeElement?.id);
+  if (detailsBack !== "btnDetails") failures.push(`focus dettagli: ${detailsBack}`);
+
+  await page.click("#btnPers");
+  await page.waitForSelector("#sheet:not([hidden])");
+  await page.keyboard.press("Escape");
+  const persBack = await page.evaluate(() => document.activeElement?.id);
+  if (persBack !== "btnPers") failures.push(`focus Personaggi: ${persBack}`);
+
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ]);
+  await page.goto(`${origin}/?day=28&why=1`, { waitUntil: "networkidle0" });
+  const motion = await page.evaluate(() => {
+    const why = document.querySelector("#why");
+    const token = document.querySelector(".token .face");
+    return {
+      whyAnim: why ? getComputedStyle(why).animationName : "none",
+      tokenTrans: token ? getComputedStyle(token).transitionDuration : "0s",
+    };
+  });
+  if (motion.whyAnim !== "none") failures.push("animazione perché con reduced motion");
+  if (motion.tokenTrans !== "0s") failures.push("transizione token con reduced motion");
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 },
   ]) {
-    for (let stage = 1; stage <= count; stage += 1) {
-      await page.goto(`${origin}/?level=${level}&stage=${stage}`, {
-        waitUntil: "networkidle0",
-      });
-      const mobile = await page.evaluate(() => {
-        const map = document.querySelector("#mapwrap").getBoundingClientRect();
-        const labels = [...document.querySelectorAll(".place .lbl")].map((node) => ({
-          text: node.textContent,
-          box: node.getBoundingClientRect(),
-        }));
-        const events = [...document.querySelectorAll(".event")].map((node) =>
-          node.getBoundingClientRect(),
-        );
-        const dots = [...document.querySelectorAll(".place .dot")].map((node) =>
-          node.getBoundingClientRect(),
-        );
-        const ticks = [...document.querySelectorAll(".tick")].map((node) =>
-          node.getBoundingClientRect(),
-        );
-        const problems = [];
-        const overlap = (a, b) =>
-          !(
-            a.right <= b.left ||
-            a.left >= b.right ||
-            a.bottom <= b.top ||
-            a.top >= b.bottom
-          );
-        for (let i = 0; i < labels.length; i += 1) {
-          const box = labels[i].box;
-          if (box.left < map.left - 1 || box.right > map.right + 1)
-            problems.push(`label clip ${labels[i].text}`);
-          for (let j = i + 1; j < labels.length; j += 1) {
-            if (overlap(box, labels[j].box))
-              problems.push(`label overlap ${labels[i].text}/${labels[j].text}`);
-          }
-          for (const dot of dots) {
-            if (
-              overlap(box, dot) &&
-              Math.hypot(
-                (box.left + box.right) / 2 - (dot.left + dot.right) / 2,
-                (box.top + box.bottom) / 2 - (dot.top + dot.bottom) / 2,
-              ) > 28
-            )
-              problems.push(`label on other dot ${labels[i].text}`);
-          }
-        }
-        for (const event of events) {
-          if (event.right > map.right + 1 || event.left < map.left - 1)
-            problems.push("event clip");
-        }
-        for (const tick of ticks) {
-          if (tick.width < 44 || tick.height < 44) problems.push("tick small");
-        }
-        for (let i = 1; i < ticks.length; i += 1) {
-          if (ticks[i].left < ticks[i - 1].right - 0.5) problems.push("tick overlap");
-        }
-        const scroller = document.querySelector(".ticks").getBoundingClientRect();
-        const current = document
-          .querySelector('.tick[aria-current="step"]')
-          .getBoundingClientRect();
-        if (current.left < scroller.left - 1 || current.right > scroller.right + 1)
-          problems.push("active tick fuori dalla timeline");
-        return problems;
-      });
-      if (mobile.length)
-        failures.push(`mobile ${level}/${stage}: ${mobile.join(", ")}`);
+    await page.setViewport(viewport);
+    const days = [0, 1, 11, 18, 21, 28, 31, 43, 51];
+    for (const day of days) {
+      const url = day === 0 ? `${origin}/` : `${origin}/?day=${day}`;
+      await page.goto(url, { waitUntil: "networkidle0" });
+      await page.waitForSelector("#slider");
+      const problems = await layoutReport(page);
+      if (problems.length) {
+        failures.push(`${viewport.width}px giorno ${day}: ${problems.join(", ")}`);
+      }
+    }
+    await page.goto(`${origin}/?ask=achille`, { waitUntil: "networkidle0" });
+    const askLayout = await layoutReport(page);
+    if (askLayout.length) {
+      failures.push(`${viewport.width}px domanda: ${askLayout.join(", ")}`);
+    }
+    await page.goto(`${origin}/?day=31&why=1`, { waitUntil: "networkidle0" });
+    const whyLayout = await layoutReport(page);
+    if (whyLayout.length) {
+      failures.push(`${viewport.width}px perché: ${whyLayout.join(", ")}`);
     }
   }
 
@@ -255,38 +332,23 @@ try {
   await page.goto(`${origin}/`, { waitUntil: "networkidle0" });
   await page.focus('.token[data-char="teti"]');
   await page.keyboard.press("Enter");
+  await page.waitForSelector("#sheet:not([hidden])");
   await page.keyboard.press("Escape");
   const tokenFocus = await page.evaluate(
     () => document.activeElement?.dataset?.char === "teti",
   );
   if (!tokenFocus) failures.push("focus non torna al token");
 
-  await page.focus('.place[data-place="itaca"]');
-  await page.keyboard.press("Enter");
-  const placeFocus = await page.evaluate(
-    () => document.activeElement?.dataset?.place === "itaca",
-  );
-  if (!placeFocus) failures.push("focus non resta sul luogo");
-
-  await page.click("#btnPers");
-  await page.click('#dlgPers [data-char="achille"]');
-  await page.keyboard.press("Escape");
-  const persFocus = await page.evaluate(() => {
-    const active = document.activeElement;
-    return {
-      id: active && active.id,
-      hidden: Boolean(active && active.closest("[hidden]")),
-    };
+  const priamo = await page.evaluate(async () => {
+    const response = await fetch("/data/iliade.json");
+    const payload = await response.json();
+    return payload.characters.find((character) => character.id === "priamo").bio;
   });
-  if (persFocus.hidden || persFocus.id !== "btnPers")
-    failures.push("focus Personaggi finisce in overlay nascosto");
+  if (!priamo.includes("re di Troia")) failures.push("scheda Priamo incompleta");
 
-  await page.goto(`${origin}/?rel=1&sel=nonexistent`, { waitUntil: "networkidle0" });
-  const unknownSel = await page.$eval("#ovRel", (node) => !node.hidden);
-  if (!unknownSel) failures.push("sel sconosciuto non apre le relazioni");
-
-  if (consoleErrors.length)
+  if (consoleErrors.length) {
     failures.push(`errori console: ${consoleErrors.join(" | ")}`);
+  }
   if (external.length) failures.push(`richieste esterne: ${external.join(", ")}`);
 } finally {
   await browser.close();

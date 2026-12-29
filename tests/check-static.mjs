@@ -38,9 +38,22 @@ const html = readFileSync(join(root, "index.html"), "utf8");
 if (!html.includes('http-equiv="Content-Security-Policy"')) {
   errors.push("manca il meta CSP");
 }
+if (
+  !html.includes(
+    "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+  )
+) {
+  errors.push("CSP meno stretta della v1");
+}
+if (html.includes("unsafe-inline") || html.includes("unsafe-eval")) {
+  errors.push("CSP contiene unsafe-inline o unsafe-eval");
+}
 if (!html.includes('name="referrer"')) errors.push("manca la referrer policy");
 if (!html.includes('name="robots"') || !html.includes("noindex")) {
   errors.push("manca il meta robots noindex");
+}
+if (!html.includes('type="range"') || !html.includes('id="slider"')) {
+  errors.push("manca lo slider input[type=range]");
 }
 if (/<script(?![^>]*\bsrc=)/i.test(html)) errors.push("script inline in index.html");
 if (/fonts\.googleapis|fonts\.gstatic|google-analytics|googletagmanager/i.test(html)) {
@@ -52,8 +65,9 @@ const jsFiles = files.filter(
 );
 for (const file of jsFiles) {
   const text = readFileSync(file, "utf8");
-  if (/\binnerHTML\b/.test(text))
+  if (/\binnerHTML\b/.test(text)) {
     errors.push(`innerHTML in ${file.slice(root.length + 1)}`);
+  }
 }
 
 const cname = readFileSync(join(root, "CNAME"), "utf8").trim();
